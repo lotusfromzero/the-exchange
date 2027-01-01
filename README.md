@@ -59,3 +59,6 @@ feedback first — safely, with zero real data at risk.
 ## License
 
 Not yet licensed for reuse. All rights reserved while the concept is in testing.
+
+Copyright (c) 2027 Lotus From Zero. All rights reserved. See [LICENSE](LICENSE). Viewing/testing via GitHub Pages only; no permission to copy, modify, distribute, or use commercially without written permission.
+
