@@ -24,6 +24,7 @@
       </div>
       <div class="top-actions">
         <span class="pill pill-test">Tester build</span>
+        <button id="createBtn" class="icon-btn create-btn" type="button" aria-label="Create post, reel, or go live" aria-haspopup="dialog">+</button>
         <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">◐</button>
       </div>
     </header>
@@ -80,6 +81,7 @@
       <section id="view-reels" class="view" aria-labelledby="reelsHeading">
         <div class="view-head"><h1 id="reelsHeading">Reels</h1>
         <p>Short showcases from owners. Scroll — each reel is a business and what it is looking for. Animated test reels, no external video.</p></div>
+        <div id="liveStrip" class="live-strip" aria-label="Live now"></div>
         <div class="tag-bar" data-tag-bar aria-label="Filter reels by hashtag"></div>
         <div id="reelFeed" class="reel-feed" aria-label="Business reels, scroll vertically"></div>
         <p class="hint reel-hint">Tip: like, comment, or pitch right from a reel. Thank you for testing Reels 💛</p>
@@ -171,6 +173,7 @@
     <section class="card changelog" aria-labelledby="changelogHeading">
       <h2 id="changelogHeading">What's new</h2>
       <ul>
+        <li><strong>2027-01-01 — Go Live, without the clutter:</strong> tap <strong>+</strong> (top right) → Go live to show your business live, or join a test business live from the ring at the top of Reels. Live chat, hearts, viewer count, pinned chat rules, and obvious End / report / block controls. Thank you for testing 💛</li>
         <li><strong>2027-01-01 — Smarter start:</strong> 4-step onboarding checklist, profile-strength meter, suggested matches with “why”, pitch templates, and accessibility polish (bigger tap targets, clearer focus). Thank you for testing 💛</li>
         <li><strong>2027-01-01 — Hashtags, not categories:</strong> posts, reels, and profiles now carry #tags you choose — tap any tag (or search trending tags in Discover) to filter feed, reels, and Discover to exactly what you need. Add tags when you post or edit your profile; the # is added for you. Thank you for testing 💛</li>
         <li><strong>2027-01-01 — Reels:</strong> new Reels tab — smooth vertical showcases for all 8 test businesses, like/comment/pitch from each reel. Thank you for testing 💛</li>
@@ -204,6 +207,58 @@
         <button class="btn btn-primary" id="pitchSend" value="send">Save pitch locally</button>
       </div>
     </form>
+  </dialog>
+
+  <!-- Create menu: one + keeps Live discoverable without another tab (Instagram pattern) -->
+  <dialog id="createDialog" aria-labelledby="createTitle">
+    <div class="form">
+      <h2 id="createTitle">Create</h2>
+      <button class="btn create-option" type="button" data-create="post">✎&nbsp; New post</button>
+      <button class="btn create-option" type="button" data-create="reels">▷&nbsp; Watch reels</button>
+      <button class="btn create-option" type="button" data-create="live"><span class="live-dot" aria-hidden="true"></span> Go live — show your business</button>
+      <p class="hint">Live lives here, not in another tab, so the app stays uncluttered.</p>
+      <div class="row row-end"><button class="btn" type="button" id="createCancel">Cancel</button></div>
+    </div>
+  </dialog>
+
+  <!-- Go-live setup: title + safety first, like TikTok/IG pre-live screens -->
+  <dialog id="liveSetupDialog" aria-labelledby="liveSetupTitle">
+    <form method="dialog" id="liveSetupForm" class="form">
+      <h2 id="liveSetupTitle"><span class="live-dot" aria-hidden="true"></span> Go live</h2>
+      <label>Live title <input id="liveTitle" maxlength="70" placeholder="e.g. Saturday bake-along + partner Q&amp;A"></label>
+      <p class="hint">Before you start: live can't be edited. Don't show your home address, payment details, or anyone who hasn't agreed to be on camera. Chat rules are pinned for viewers; you can end instantly, any time.</p>
+      <div class="row row-end">
+        <button class="btn" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn btn-live" id="liveStart" value="start">Start live (test)</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Live room -->
+  <dialog id="liveDialog" class="live-dialog" aria-labelledby="liveRoomTitle">
+    <div class="live-room">
+      <canvas id="liveCanvas" aria-hidden="true"></canvas>
+      <div class="reel-shade"></div>
+      <div class="live-top">
+        <div id="liveHost"></div>
+        <span class="live-badge">● LIVE</span>
+        <span id="liveViewers" class="live-viewers" aria-label="viewers">👁 0</span>
+      </div>
+      <h2 id="liveRoomTitle" class="live-title"></h2>
+      <p class="live-rules">📌 Be kind · business questions welcome · no links, addresses, or payment details in chat</p>
+      <div id="liveHearts" class="live-hearts" aria-hidden="true"></div>
+      <div id="liveChat" class="live-chat" aria-live="polite" aria-label="Live chat"></div>
+      <form id="liveChatForm" class="live-chat-form">
+        <input id="liveChatInput" maxlength="240" placeholder="Say something…" aria-label="Live chat message" autocomplete="off">
+        <button class="btn btn-small" type="submit">Send</button>
+        <button class="btn btn-small live-heart-btn" type="button" id="liveHeart" aria-label="Send a heart">♥</button>
+      </form>
+      <div class="live-actions">
+        <button class="btn btn-small" type="button" id="livePitch">Pitch host</button>
+        <button class="btn btn-small" type="button" id="liveReport">Report / block</button>
+        <button class="btn btn-small btn-live" type="button" id="liveEnd">End / leave live</button>
+      </div>
+    </div>
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>

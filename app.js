@@ -83,7 +83,7 @@ const TEST_DMS=[{from:"t-bakery",text:"Hey! Loved your profile — Saturday coll
 /* ---------- State (localStorage only) ---------- */
 const defaultState = () => ({
   profile:null, userPosts:[], liked:{}, comments:{}, pitchStatus:{}, sentPitches:[],
-  theme:null, hideTest:false, thanksDismissed:false, dms:{}, dmRead:{}, blocked:{}, reelLiked:{}, reelComments:{}, selectedTag:"",
+  theme:null, hideTest:false, thanksDismissed:false, dms:{}, dmRead:{}, blocked:{}, reelLiked:{}, reelComments:{}, selectedTag:"", liveChat:{}, liveHearts:0,
 });
 function loadState(){
   try{
@@ -694,11 +694,122 @@ function renderMatches(){
     card.append(box); wrap.append(card);
   });
 }
+
+/* ---------- Live (mock room, local only) ----------
+   Research basis: Instagram hides Live inside the + create menu (no extra
+   tab); TikTok/IG pre-live screens set title/audience + safety reminders;
+   Ofcom found end-stream + safety tools too hard to find, so End/report/
+   block stay visible here; pinned chat rules + keyword/link caution are
+   standard live moderation. No camera/network in this tester build. */
+const LIVE_NOW={biz:"t-bakery",title:"Saturday bake-along — meet your coffee partner ☕",viewers:128};
+const LIVE_SEED=[["slowroastco","That crumb!! Saving you a bag ☕"],["gatherroundevents","Market stall next month? 👀"],["plainandsimpleskin","Bundle idea: minis + croissant box?"]];
+const LIVE_INCOMING=[["northsidestrength","Post-workout pastries when? 💪"],["secondstoryvintage","That apron is vintage, right?"],["basementtapesstudio","Live session in the bakery??"],["fixitfelixhomes","New oven install looks clean"]];
+let liveSession=null, liveTimers=[];
+function renderLiveStrip(){
+  const wrap=$("#liveStrip"); if(!wrap) return; wrap.replaceChildren();
+  const biz=bizById(LIVE_NOW.biz); if(!biz||state.hideTest||state.blocked[biz.id]){wrap.hidden=true;return;}
+  wrap.hidden=false;
+  const join=el("button","live-now"); join.type="button";
+  join.setAttribute("aria-label",biz.name+" is live: "+LIVE_NOW.title+". Tap to join.");
+  const ring=el("span","live-ring",initials(biz.name)); ring.style.background=`linear-gradient(135deg, ${biz.color}, ${biz.color}99)`;
+  const mid=el("span","live-now-mid");
+  mid.append(el("b",null,biz.name+" is live"),el("span",null,LIVE_NOW.title));
+  join.append(ring,mid,el("span","live-badge","● LIVE"));
+  join.addEventListener("click",()=>openLive(biz,LIVE_NOW.title,false));
+  const go=el("button","btn btn-small btn-live","＋ Go live"); go.type="button";
+  go.addEventListener("click",startGoLive);
+  wrap.append(join,go);
+}
+function startGoLive(){
+  if(!state.profile){toast("Create your profile first, then go live");switchView("profile");return;}
+  const dlg=$("#liveSetupDialog");
+  if(typeof dlg.showModal==="function") dlg.showModal(); else dlg.setAttribute("open","");
+  $("#liveTitle").focus();
+}
+function liveChatRow(who,text){
+  const row=el("p","live-msg"); row.append(el("b",null,"@"+who),document.createTextNode(text)); return row;
+}
+function scrollLiveChat(){const c=$("#liveChat"); if(c) c.scrollTop=c.scrollHeight;}
+function spawnHeart(){
+  const wrap=$("#liveHearts"); if(!wrap||reducedMotion()) return;
+  const h=el("span","live-heart","♥"); h.style.left=(58+Math.random()*34)+"%";
+  h.style.fontSize=(16+Math.random()*18)+"px"; wrap.append(h);
+  setTimeout(()=>h.remove(),2600);
+}
+function openLive(biz,title,isOwn){
+  liveSession={biz,title,isOwn,viewers:isOwn?3:LIVE_NOW.viewers};
+  const host=$("#liveHost"); host.replaceChildren(bizHeader(biz,!isOwn));
+  $("#liveRoomTitle").textContent=title;
+  $("#liveViewers").textContent="👁 "+liveSession.viewers;
+  $("#livePitch").hidden=isOwn;
+  const chat=$("#liveChat"); chat.replaceChildren();
+  const saved=state.liveChat[biz.id]||[];
+  [...LIVE_SEED.map(c=>({who:c[0],text:c[1]})),...saved].forEach(m=>chat.append(liveChatRow(m.who,m.text)));
+  const dlg=$("#liveDialog");
+  if(typeof dlg.showModal==="function"&&!dlg.open) dlg.showModal(); else dlg.setAttribute("open","");
+  const canvas=$("#liveCanvas");
+  const size=()=>{const r=canvas.getBoundingClientRect();canvas.width=Math.max(320,Math.round(r.width*.75));canvas.height=Math.max(480,Math.round(r.height*.75));drawReel(canvas,biz,performance.now());};
+  requestAnimationFrame(size); scrollLiveChat();
+  liveTimers.forEach(clearInterval); liveTimers=[];
+  if(!reducedMotion()){
+    liveTimers.push(setInterval(()=>drawReel(canvas,biz,performance.now()),80));
+    let i=0;
+    liveTimers.push(setInterval(()=>{
+      if(!liveSession) return;
+      liveSession.viewers=Math.max(1,liveSession.viewers+Math.round(Math.random()*9-3));
+      $("#liveViewers").textContent="👁 "+liveSession.viewers;
+      if(i<LIVE_INCOMING.length&&Math.random()>.35){const m=LIVE_INCOMING[i++];chat.append(liveChatRow(m[0],m[1]));scrollLiveChat();}
+      if(Math.random()>.5) spawnHeart();
+    },4200));
+  }
+  $("#liveChatInput").focus();
+}
+function closeLive(){
+  liveTimers.forEach(clearInterval); liveTimers=[];
+  const wasOwn=liveSession?.isOwn; liveSession=null;
+  const dlg=$("#liveDialog"); if(dlg.open) dlg.close(); else dlg.removeAttribute("open");
+  toast(wasOwn?"Live ended — thank you for testing 💛":"Left live — thank you for testing 💛");
+}
+$("#createBtn")?.addEventListener("click",()=>{
+  const dlg=$("#createDialog");
+  if(typeof dlg.showModal==="function") dlg.showModal(); else dlg.setAttribute("open","");
+});
+$("#createCancel")?.addEventListener("click",()=>$("#createDialog").close());
+document.querySelectorAll("[data-create]").forEach(b=>b.addEventListener("click",()=>{
+  $("#createDialog").close();
+  if(b.dataset.create==="live") startGoLive();
+  else if(b.dataset.create==="reels") switchView("reels");
+  else {switchView("feed"); $("#postText")?.focus();}
+}));
+$("#liveSetupForm")?.addEventListener("submit",e=>{
+  if(e.submitter&&e.submitter.value!=="start") return;
+  const title=$("#liveTitle").value.trim()||("Live from "+state.profile.name);
+  setTimeout(()=>openLive(state.profile,title,true),60);
+});
+$("#liveChatForm")?.addEventListener("submit",e=>{
+  e.preventDefault(); if(!liveSession) return;
+  const input=$("#liveChatInput"); const text=input.value.trim(); if(!text) return;
+  if(/https?:\/\/|www\./i.test(text)){toast("Links stay out of live chat — safety first");return;}
+  const who=state.profile?.handle||"tester";
+  $("#liveChat").append(liveChatRow(who,text)); scrollLiveChat(); input.value="";
+  (state.liveChat[liveSession.biz.id]||=[]).push({who,text}); save();
+});
+$("#liveHeart")?.addEventListener("click",()=>{state.liveHearts=(state.liveHearts||0)+1;save();spawnHeart();spawnHeart();});
+$("#liveEnd")?.addEventListener("click",closeLive);
+$("#liveDialog")?.addEventListener("close",()=>{liveTimers.forEach(clearInterval);liveTimers=[];liveSession=null;});
+$("#livePitch")?.addEventListener("click",()=>{if(liveSession){const biz=liveSession.biz;closeLive();openPitch(biz);}});
+$("#liveReport")?.addEventListener("click",()=>{
+  if(!liveSession) return;
+  if(!liveSession.isOwn){state.blocked[liveSession.biz.id]=true;save();}
+  closeLive(); renderAll();
+  toast("Blocked locally — in the real app this reports to moderation too");
+});
+
 /* ---------- Init ---------- */
 function renderAll(){
   $("#hideTest").checked = !!state.hideTest;
   renderThanks();
   renderTags();
-  renderOnboarding(); renderMatches(); renderFeed(); renderReels(); renderDiscover(); renderPitches(); renderProfile(); renderMessages();
+  renderOnboarding(); renderMatches(); renderLiveStrip(); renderFeed(); renderReels(); renderDiscover(); renderPitches(); renderProfile(); renderMessages();
 }
 fillFilters(); applyTheme(); renderAll();
