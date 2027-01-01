@@ -10,46 +10,46 @@ const STORE_KEY = "the-exchange-tester-v1";
 
 /* ---------- Fictional test businesses (badged in the UI) ---------- */
 const TEST_BUSINESSES = [
-  { id:"t-bakery", tags:["bakery","coffee","partnership","local"], name:"Crumb & Craft Bakery", handle:"crumbandcraft", industry:"Bakery / café", location:"Online", color:"#e86a92",
+  { id:"t-bakery", tags:["bakery","coffee","partnership","local"], name:"Golden Crust Bakery", handle:"goldencrustbakery", industry:"Bakery / café", location:"Online", color:"#f2a81d",
     vibe:["warm","early riser","community-first"], founder:"Started in a home kitchen; still taste-tests every batch.",
     lookingFor:"Partnerships", bring:"Weekend foot traffic, a loyal local following, and very good croissants." },
-  { id:"t-gym", tags:["fitness","sponsorship","wellness","community"], name:"Northside Strength Club", handle:"northsidestrength", industry:"Fitness", location:"Online", color:"#3a86ff",
+  { id:"t-gym", tags:["fitness","sponsorship","wellness","community"], name:"Pulse District Gym", handle:"pulsedistrictgym", industry:"Fitness", location:"Online", color:"#2f6bff",
     vibe:["no-ego","coach-led","beginner friendly"], founder:"Former physio who believes strength is for everybody.",
     lookingFor:"Sponsorships", bring:"300+ members, class space for pop-ups, and content-ready training floor." },
-  { id:"t-coffee", tags:["coffee","bakery","wholesale","partnership"], name:"Slow Roast Co.", handle:"slowroastco", industry:"Coffee", location:"Online", color:"#9c6644",
+  { id:"t-coffee", tags:["coffee","bakery","wholesale","partnership"], name:"Midnight Roast", handle:"midnightroast", industry:"Coffee", location:"Online", color:"#9c6644",
     vibe:["craft","transparent sourcing","quietly nerdy"], founder:"Roasts in small batches and publishes every origin note.",
     lookingFor:"Suppliers", bring:"Wholesale accounts, tasting events, and a subscription list that actually opens emails." },
-  { id:"t-vintage", tags:["retail","vintage","sustainable","collab"], name:"Second Story Vintage", handle:"secondstoryvintage", industry:"Retail", location:"Online", color:"#8338ec",
+  { id:"t-vintage", tags:["retail","vintage","sustainable","collab"], name:"Second Story", handle:"secondstory", industry:"Retail", location:"Online", color:"#8338ec",
     vibe:["curated","sustainable","story-driven"], founder:"Every piece gets a card with where it came from.",
     lookingFor:"Collabs", bring:"Styling shoots, a photogenic shop corner, and vintage-obsessed regulars." },
-  { id:"t-skincare", tags:["beauty","skincare","partnership","wellness"], name:"Plain & Simple Skin", handle:"plainandsimpleskin", industry:"Beauty", location:"Online", color:"#2a9d8f",
+  { id:"t-skincare", tags:["beauty","skincare","partnership","wellness"], name:"Glow Cartel", handle:"glowcartel", industry:"Beauty", location:"Online", color:"#ff5ca8",
     vibe:["minimal","ingredient-honest","calm"], founder:"Formulator who lists percentages on the front label.",
     lookingFor:"Partnerships", bring:"Samples for bundles, an engaged skincare-nerd audience, retail-ready packaging." },
-  { id:"t-events", tags:["events","sponsorship","market","local"], name:"Gather Round Events", handle:"gatherroundevents", industry:"Events", location:"Online", color:"#fb8500",
+  { id:"t-events", tags:["events","sponsorship","market","local"], name:"Velvet Vine", handle:"velvetvineevents", industry:"Events", location:"Online", color:"#f4532f",
     vibe:["organised chaos","joy-first","reliable"], founder:"Plans markets and launch nights; owns way too many fairy lights.",
     lookingFor:"Sponsorships", bring:"Monthly markets with vendor slots, stage time, and sponsor signage." },
-  { id:"t-handyman", tags:["homeservices","local","renovation"], name:"Fix-It Felix Home Services", handle:"fixitfelixhomes", industry:"Home services", location:"Online", color:"#606c38",
+  { id:"t-handyman", tags:["homeservices","local","renovation"], name:"FixFast", handle:"fixfast", industry:"Home services", location:"Online", color:"#606c38",
     vibe:["punctual","plain-spoken","guaranteed work"], founder:"Third-generation tradesperson; quotes in writing, always.",
     lookingFor:"Customers", bring:"A trusted local reputation and before/after content people actually share." },
-  { id:"t-studio", tags:["creative","music","collab","video"], name:"Basement Tapes Studio", handle:"basementtapesstudio", industry:"Creative studio", location:"Online", color:"#22223b",
+  { id:"t-studio", tags:["creative","music","collab","video"], name:"Waveform", handle:"waveformstudio", industry:"Creative studio", location:"Online", color:"#22223b",
     vibe:["analog warmth","artist-first","late-night"], founder:"Records local bands to tape, then mixes for streaming.",
     lookingFor:"Collabs", bring:"Studio time, live-session video, and a roster of emerging artists." },
 ];
 
 const TEST_POSTS = [
-  { id:"p1", biz:"t-bakery", type:"Partnership ask", likes:24, tags:["partnership","coffee","bakery","local"], text:"Looking for a coffee partner for Saturday mornings — you pour, we bake, we split the queue. Who's in?", comments:[["slowroastco","We roast 10 minutes away. Pitch incoming."]] },
+  { id:"p1", biz:"t-bakery", type:"Partnership ask", likes:24, tags:["partnership","coffee","bakery","local"], text:"Looking for a coffee partner for Saturday mornings — you pour, we bake, we split the queue. Who's in?", comments:[["midnightroast","We roast 10 minutes away. Pitch incoming."]] },
   { id:"p2", biz:"t-gym", type:"Showcase", likes:41, tags:["fitness","wellness","community"], text:"New 6am beginner strength class is full for the third week running. Small groups, big confidence.", comments:[] },
-  { id:"p3", biz:"t-coffee", type:"Behind the scenes", likes:18, tags:["coffee","wholesale","behindthescenes"], text:"Cupping three new origins today. The washed Ethiopian is winning by a landslide.", comments:[["crumbandcraft","Save us a bag for pastry pairing?"]] },
+  { id:"p3", biz:"t-coffee", type:"Behind the scenes", likes:18, tags:["coffee","wholesale","behindthescenes"], text:"Cupping three new origins today. The washed Ethiopian is winning by a landslide.", comments:[["goldencrustbakery","Save us a bag for pastry pairing?"]] },
   { id:"p4", biz:"t-vintage", type:"Milestone", likes:57, tags:["retail","vintage","sustainable"], text:"1,000 pieces rehomed instead of landfilled. Thank you to everyone who shops second story first.", comments:[] },
   { id:"p5", biz:"t-skincare", type:"Partnership ask", likes:15, tags:["beauty","skincare","partnership"], text:"Bundling our travel minis with complementary brands for a spring self-care box. Small runs welcome.", comments:[] },
-  { id:"p6", biz:"t-events", type:"Sponsorship ask", likes:33, tags:["events","sponsorship","market"], text:"Spring makers market: two headline sponsor spots left. Your logo on the stage, the map, and 2,000 tote bags.", comments:[["plainandsimpleskin","Interested — sending a pitch."]] },
+  { id:"p6", biz:"t-events", type:"Sponsorship ask", likes:33, tags:["events","sponsorship","market"], text:"Spring makers market: two headline sponsor spots left. Your logo on the stage, the map, and 2,000 tote bags.", comments:[["glowcartel","Interested — sending a pitch."]] },
   { id:"p7", biz:"t-handyman", type:"Showcase", likes:29, tags:["homeservices","renovation","local"], text:"Before/after: a 1970s bathroom, back to studs and rebuilt in nine days. Written quote honoured to the cent.", comments:[] },
   { id:"p8", biz:"t-studio", type:"Collab ask", likes:22, tags:["creative","music","collab","video"], text:"Free live-session filming for one local act this month — we want to test the new room. Tag someone ready.", comments:[] },
-  { id:"p9", biz:"t-bakery", type:"Milestone", likes:64, tags:["bakery","local","hiring"], text:"Sold out by 11am three Saturdays in a row. Time to hire baker number two.", comments:[["gatherroundevents","Market stall with us next month?"]] },
+  { id:"p9", biz:"t-bakery", type:"Milestone", likes:64, tags:["bakery","local","hiring"], text:"Sold out by 11am three Saturdays in a row. Time to hire baker number two.", comments:[["velvetvineevents","Market stall with us next month?"]] },
   { id:"p10", biz:"t-gym", type:"Sponsorship ask", likes:12, tags:["fitness","sponsorship","charity"], text:"Sponsoring our charity lift-a-thon gets your brand on every athlete tee and our livestream overlay.", comments:[] },
   { id:"p11", biz:"t-vintage", type:"Behind the scenes", likes:38, tags:["vintage","retail","behindthescenes"], text:"Estate-sale haul day: 40s workwear, a perfect denim jacket, and one very mysterious hat.", comments:[] },
   { id:"p12", biz:"t-events", type:"Showcase", likes:47, tags:["events","local"], text:"Last night's launch party: 180 guests, zero queues, one unforgettable confetti moment.", comments:[] },
-  { id:"p13", biz:"t-studio", type:"Milestone", likes:51, tags:["music","creative","milestone"], text:"First record mixed here just passed 100k streams. Recorded to tape, loved worldwide.", comments:[["secondstoryvintage","Wardrobe for the next video? On us."]] },
+  { id:"p13", biz:"t-studio", type:"Milestone", likes:51, tags:["music","creative","milestone"], text:"First record mixed here just passed 100k streams. Recorded to tape, loved worldwide.", comments:[["secondstory","Wardrobe for the next video? On us."]] },
 ];
 
 /* Inbox pitches appear once the tester creates a profile (mirrors the prototype). */
@@ -83,7 +83,7 @@ const TEST_DMS=[{from:"t-bakery",text:"Hey! Loved your profile — Saturday coll
 /* ---------- State (localStorage only) ---------- */
 const defaultState = () => ({
   profile:null, userPosts:[], liked:{}, comments:{}, pitchStatus:{}, sentPitches:[],
-  theme:null, hideTest:false, thanksDismissed:false, dms:{}, dmRead:{}, blocked:{}, reelLiked:{}, reelComments:{}, selectedTag:"", liveChat:{}, liveHearts:0,
+  theme:null, hideTest:false, thanksDismissed:false, dms:{}, dmRead:{}, blocked:{}, reelLiked:{}, reelComments:{}, selectedTag:"", liveChat:{}, liveHearts:0, invites:[],
 });
 function loadState(){
   try{
@@ -143,11 +143,29 @@ function tagsRow(tags){
 
 /* ---------- Views ---------- */
 function switchView(name){
-  document.querySelectorAll(".tab").forEach(t=>{const on=t.dataset.view===name;t.classList.toggle("is-active",on);t.setAttribute("aria-selected",String(on));});
+  document.querySelectorAll(".tab,.mnav").forEach(t=>{const on=t.dataset.view===name;t.classList.toggle("is-active",on);t.setAttribute("aria-selected",String(on));});
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("is-active", v.id==="view-"+name));
   if(name==="reels") startReels(); else stopReels();
 }
-document.querySelectorAll(".tab").forEach(t=>t.addEventListener("click", ()=>switchView(t.dataset.view)));
+document.querySelectorAll(".tab,.mnav").forEach(t=>t.addEventListener("click", ()=>{switchView(t.dataset.view);window.scrollTo({top:0,behavior:reducedMotion()?"auto":"smooth"});}));
+document.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",e=>{e.preventDefault();switchView(b.dataset.nav);}));
+let selectedKind="";
+document.querySelectorAll(".kind-chip").forEach(c=>c.addEventListener("click",()=>{selectedKind=c.dataset.kind;document.querySelectorAll(".kind-chip").forEach(x=>x.classList.toggle("is-active",x===c));renderFeed();}));
+function openComposer(){if(!state.profile){toast("Create your profile first");switchView("profile");return;}const d=$("#composerDialog");if(typeof d.showModal==="function")d.showModal();else d.setAttribute("open","");$("#postText")?.focus();}
+$("#composeBtn")?.addEventListener("click",openComposer);
+$("#heroCompose")?.addEventListener("click",openComposer);
+$("#composerCancel")?.addEventListener("click",()=>$("#composerDialog").close());
+$("#goLiveBtn")?.addEventListener("click",()=>startGoLive());
+function setSegment(pitch){$("#segDm").classList.toggle("is-active",!pitch);$("#segPitch").classList.toggle("is-active",pitch);$("#segDm").setAttribute("aria-selected",String(!pitch));$("#segPitch").setAttribute("aria-selected",String(pitch));$("#pane-dm").hidden=pitch;$("#pane-pitches").hidden=!pitch;}
+$("#segDm")?.addEventListener("click",()=>setSegment(false));
+$("#segPitch")?.addEventListener("click",()=>setSegment(true));
+document.querySelector(".tabs")?.addEventListener("keydown",e=>{
+  if(!["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) return;
+  const tabs=[...document.querySelectorAll(".tab")], i=tabs.indexOf(document.activeElement); if(i<0) return;
+  e.preventDefault();
+  const n=e.key==="Home"?0:e.key==="End"?tabs.length-1:(i+(e.key==="ArrowRight"?1:-1)+tabs.length)%tabs.length;
+  tabs[n].focus(); switchView(tabs[n].dataset.view);
+});
 
 /* ---------- Feed ---------- */
 function allPosts(){
@@ -156,7 +174,7 @@ function allPosts(){
 }
 function renderFeed(){
   const list = $("#feedList"); list.replaceChildren();
-  const posts = allPosts().filter(p => !(state.hideTest && p.biz!=="me") && postHasTag(p,state.selectedTag));
+  const posts = allPosts().filter(p => !(state.hideTest && p.biz!=="me") && postHasTag(p,state.selectedTag) && (!selectedKind || p.type===selectedKind || (selectedKind==="Partnership ask"&&p.type==="Collab ask")));
   if(!posts.length){ list.append(el("div","empty", state.selectedTag?`No #${state.selectedTag} posts yet. Tap All tags to see everything.`:"Nothing here yet. Create a profile and post, or un-hide test profiles in Discover.")); return; }
   posts.forEach(post=>{
     const biz = bizById(post.biz); if(!biz) return;
@@ -169,7 +187,7 @@ function renderFeed(){
     const actions = el("div","actions");
     const likeBtn = el("button","btn btn-small", `${liked?"♥":"♡"} ${post.likes + (liked?1:0)}`);
     likeBtn.type="button"; likeBtn.setAttribute("aria-pressed", String(liked));
-    likeBtn.addEventListener("click", ()=>{ state.liked[post.id]=!liked; save(); renderFeed(); });
+    likeBtn.addEventListener("click", ()=>{ likeBtn.classList.add("like-pop"); state.liked[post.id]=!liked; save(); setTimeout(renderFeed, reducedMotion()?0:160); });
     actions.append(likeBtn);
     if(post.biz!=="me"){
       const pitchBtn = el("button","btn btn-small","Pitch this business"); pitchBtn.type="button";
@@ -196,7 +214,7 @@ function renderFeed(){
     card.append(form);
     list.append(card);
   });
-  $("#postHint").textContent = state.profile ? `Posting as ${state.profile.name}` : "Create a profile first (Profile tab)";
+  const ph=$("#postHint"); if(ph) ph.textContent = state.profile ? `Posting as ${state.profile.name}` : "Create a profile first (Profile tab)";
 }
 
 /* ---------- Discover ---------- */
@@ -385,13 +403,13 @@ function renderPitches(){
 /* ---------- Profile + composer ---------- */
 function renderProfile(){
   const wrap = $("#profileCard"); wrap.replaceChildren();
-  if(state.profile) wrap.append(businessCard(state.profile, false));
+  if(state.profile){const p0=state.profile,hero=el("article","card profile-hero"),cov=el("div","profile-cover");cov.style.background=`linear-gradient(120deg,${p0.color},${p0.color}66)`;const body=el("div","profile-body");const av=el("div","avatar",initials(p0.name));av.style.background=p0.color;body.append(av,el("h2",null,p0.name),el("p","biz-meta","@"+p0.handle+" · "+p0.industry));const st=profileStrength();const str=el("div","strength");str.append(el("p","hint",`Profile strength ${st.score}%${st.missing.length?" — add: "+st.missing.join(", "):""}`));const bar=el("div","progress");const fill=el("span");fill.style.width=st.score+"%";bar.append(fill);str.append(bar);body.append(str);hero.append(cov,body);wrap.append(hero,businessCard(p0,false));}
   else wrap.append(el("div","empty","No profile yet — create one below. It never leaves this browser."));
   const p = state.profile || {};
   $("#pName").value=p.name||""; $("#pHandle").value=p.handle||"";
   if(p.industry) $("#pIndustry").value=p.industry;
   $("#pTags").value=tagsOfBiz(p).join(", ");
-  $("#pLocation").value=p.location||""; $("#pColor").value=p.color||"#e86a92";
+  $("#pLocation").value=p.location||""; $("#pColor").value=p.color||"#f2a81d";
   $("#pVibe").value=(p.vibe||[]).join(", "); $("#pFounder").value=p.founder||"";
   if(p.lookingFor) $("#pLooking").value=p.lookingFor;
   $("#pBring").value=p.bring||"";
@@ -419,7 +437,7 @@ $("#composer").addEventListener("submit", (e)=>{
   const text = $("#postText").value.trim(); if(!text) return;
   const tags=parseTags([...parseTags($("#postTags").value,5),...tagsInText(text)].join(" "),5);
   state.userPosts.unshift({ id:"mine-"+Date.now(), type:$("#postType").value, text, tags, likes:0, comments:[] });
-  $("#postText").value=""; $("#postTags").value=""; $("#postTagsPreview").textContent=""; save(); renderAll(); toast("Posted locally");
+  $("#postText").value=""; $("#postTags").value=""; $("#postTagsPreview").textContent=""; save(); renderAll(); $("#composerDialog")?.close(); toast("Posted locally");
 });
 $("#clearData").addEventListener("click", ()=>{
   if(!confirm("Erase your profile, posts, pitches and likes from this browser?")) return;
@@ -469,7 +487,7 @@ function dmUnread(){
   return TEST_DMS.filter(m=>!state.dmRead[m.from] && !state.blocked[m.from]).length;
 }
 function renderMessages(){
-  const badge=$("#dmCount"); if(badge) badge.textContent=dmUnread()?String(dmUnread()):"";
+  ["#dmCount","#dmCountDesk"].forEach(sel=>{const b=$(sel); if(b) b.textContent=dmUnread()?String(dmUnread()):"";});
   const list=$("#dmList"); if(!list) return; list.replaceChildren();
   const thread=$("#dmThread");
   if(!state.profile){ list.append(el("div","empty","Create a profile first, then message accepted connections and test profiles here.")); thread.replaceChildren(); return; }
@@ -654,10 +672,10 @@ function renderOnboarding(){
   const wrap=$("#onboarding"); if(!wrap) return; wrap.replaceChildren();
   const steps=onboardingSteps(), done=steps.filter(s=>s.done).length, pct=Math.round(done/steps.length*100);
   const head=el("div","onboard-head");
-  head.append(el("h2",null,done===steps.length?"You're in 💛":"Start here — 4 steps"));
+  head.append(el("h2",null,done===steps.length?"You're in 💛":"Your first moves"));
   head.append(el("span","status",pct+"%"));
   wrap.append(head);
-  const bar=el("div","progress"); bar.setAttribute("role","progressbar"); bar.setAttribute("aria-valuenow",String(pct)); bar.setAttribute("aria-valuemin","0"); bar.setAttribute("aria-valuemax","100"); bar.setAttribute("aria-label","Onboarding progress");
+  const bar=el("div","progress"); bar.setAttribute("role","progressbar"); bar.setAttribute("aria-valuenow",String(pct)); bar.setAttribute("aria-valuemin","0"); bar.setAttribute("aria-valuemax","100"); bar.setAttribute("aria-label","First moves progress");
   const fill=el("span"); fill.style.width=pct+"%"; bar.append(fill); wrap.append(bar);
   if(done===steps.length){wrap.append(el("p","hint","Checklist complete. Thank you for testing — tell us what felt confusing in a GitHub issue."));return;}
   const list=el("ol","onboard-list");
@@ -702,8 +720,8 @@ function renderMatches(){
    block stay visible here; pinned chat rules + keyword/link caution are
    standard live moderation. No camera/network in this tester build. */
 const LIVE_NOW={biz:"t-bakery",title:"Saturday bake-along — meet your coffee partner ☕",viewers:128};
-const LIVE_SEED=[["slowroastco","That crumb!! Saving you a bag ☕"],["gatherroundevents","Market stall next month? 👀"],["plainandsimpleskin","Bundle idea: minis + croissant box?"]];
-const LIVE_INCOMING=[["northsidestrength","Post-workout pastries when? 💪"],["secondstoryvintage","That apron is vintage, right?"],["basementtapesstudio","Live session in the bakery??"],["fixitfelixhomes","New oven install looks clean"]];
+const LIVE_SEED=[["midnightroast","That crumb!! Saving you a bag ☕"],["velvetvineevents","Market stall next month? 👀"],["glowcartel","Bundle idea: minis + croissant box?"]];
+const LIVE_INCOMING=[["pulsedistrictgym","Post-workout pastries when? 💪"],["secondstory","That apron is vintage, right?"],["waveformstudio","Live session in the bakery??"],["fixfast","New oven install looks clean"]];
 let liveSession=null, liveTimers=[];
 function renderLiveStrip(){
   const wrap=$("#liveStrip"); if(!wrap) return; wrap.replaceChildren();
@@ -716,9 +734,7 @@ function renderLiveStrip(){
   mid.append(el("b",null,biz.name+" is live"),el("span",null,LIVE_NOW.title));
   join.append(ring,mid,el("span","live-badge","● LIVE"));
   join.addEventListener("click",()=>openLive(biz,LIVE_NOW.title,false));
-  const go=el("button","btn btn-small btn-live","＋ Go live"); go.type="button";
-  go.addEventListener("click",startGoLive);
-  wrap.append(join,go);
+  wrap.append(join);
 }
 function startGoLive(){
   if(!state.profile){toast("Create your profile first, then go live");switchView("profile");return;}
@@ -770,30 +786,7 @@ function closeLive(){
   const dlg=$("#liveDialog"); if(dlg.open) dlg.close(); else dlg.removeAttribute("open");
   toast(wasOwn?"Live ended — thank you for testing 💛":"Left live — thank you for testing 💛");
 }
-$("#createBtn")?.addEventListener("click",()=>{
-  const dlg=$("#createDialog");
-  if(typeof dlg.showModal==="function") dlg.showModal(); else dlg.setAttribute("open","");
-});
-$("#createCancel")?.addEventListener("click",()=>$("#createDialog").close());
-document.querySelectorAll("[data-create]").forEach(b=>b.addEventListener("click",()=>{
-  $("#createDialog").close();
-  if(b.dataset.create==="live") startGoLive();
-  else if(b.dataset.create==="reels") switchView("reels");
-  else {switchView("feed"); $("#postText")?.focus();}
-}));
-$("#liveSetupForm")?.addEventListener("submit",e=>{
-  if(e.submitter&&e.submitter.value!=="start") return;
-  const title=$("#liveTitle").value.trim()||("Live from "+state.profile.name);
-  setTimeout(()=>openLive(state.profile,title,true),60);
-});
-$("#liveChatForm")?.addEventListener("submit",e=>{
-  e.preventDefault(); if(!liveSession) return;
-  const input=$("#liveChatInput"); const text=input.value.trim(); if(!text) return;
-  if(/https?:\/\/|www\./i.test(text)){toast("Links stay out of live chat — safety first");return;}
-  const who=state.profile?.handle||"tester";
-  $("#liveChat").append(liveChatRow(who,text)); scrollLiveChat(); input.value="";
-  (state.liveChat[liveSession.biz.id]||=[]).push({who,text}); save();
-});
+
 $("#liveHeart")?.addEventListener("click",()=>{state.liveHearts=(state.liveHearts||0)+1;save();spawnHeart();spawnHeart();});
 $("#liveEnd")?.addEventListener("click",closeLive);
 $("#liveDialog")?.addEventListener("close",()=>{liveTimers.forEach(clearInterval);liveTimers=[];liveSession=null;});
@@ -805,11 +798,33 @@ $("#liveReport")?.addEventListener("click",()=>{
   toast("Blocked locally — in the real app this reports to moderation too");
 });
 
+
+/* ---------- Grow ---------- */
+function renderGrow(){const w=$("#growWrap");if(!w)return;w.replaceChildren();
+ const contacted=3+(state.invites?.length||0);
+ const hero=el("div","card");hero.append(el("h2",null,"Founding cohort — first 50 owners"),el("p","hint",`${contacted}/50 contacted · 0 replies yet · founding badge for first 50 real businesses`));
+ const bar=el("div","progress");const f=el("span");f.style.width=Math.min(100,contacted/50*100)+"%";bar.append(f);hero.append(bar);w.append(hero);
+ const stats=el("div","grow-stats");
+ [[contacted,"Contacted"],[state.sentPitches.length,"Pitches sent"],[Object.values(state.pitchStatus).filter(v=>v==="accepted").length,"Accepted"],[profileStrength().score+"%","Profile strength"]].forEach(([n,l])=>{const c=el("div","card");c.append(el("b",null,String(n)),el("span","hint",l));stats.append(c);});
+ w.append(stats);
+ const play=el("div","card");play.append(el("h2",null,"Invite playbook"));
+ ["Personalise first line — mention their actual post","Disclose: AI-built tester demo, fictional test profiles","One follow-up only, 5–10 touches/day, no spam","Thank every tester, log replies honestly"].forEach(t=>play.append(el("p","hint","• "+t)));w.append(play);
+ const inv=el("div","card");inv.append(el("h2",null,"Invites"));
+ const form=el("form","comment-form");const input=el("input");input.placeholder="@handle or business name";input.maxLength=60;input.setAttribute("aria-label","Invite handle");
+ const add=el("button","btn btn-lime btn-small","Add invite");add.type="submit";form.append(input,add);
+ form.addEventListener("submit",e=>{e.preventDefault();const v=input.value.trim();if(!v)return;(state.invites||=[]).unshift({who:v,status:"Queued",at:Date.now()});save();renderGrow();toast("Invite queued locally");});
+ inv.append(form);
+ (state.invites||[]).forEach(i=>inv.append(el("p","comment",`${i.who} — ${i.status}`)));
+ if(!(state.invites||[]).length) inv.append(el("p","hint","No queued invites yet."));
+ const copy=el("button","btn btn-small","Copy invite message");copy.type="button";
+ copy.addEventListener("click",async()=>{const msg="Hi! We're testing the exchange — a social app for business owners to showcase, network, and find partnerships/sponsorships. AI-built tester demo, fictional profiles, nothing collected: https://lotusfromzero.github.io/the-exchange/ Thank you for testing 💛";try{await navigator.clipboard.writeText(msg);toast("Invite copied");}catch{toast(msg);}});
+ inv.append(copy);w.append(inv);}
+
 /* ---------- Init ---------- */
 function renderAll(){
   $("#hideTest").checked = !!state.hideTest;
   renderThanks();
   renderTags();
-  renderOnboarding(); renderMatches(); renderLiveStrip(); renderFeed(); renderReels(); renderDiscover(); renderPitches(); renderProfile(); renderMessages();
+  renderOnboarding(); renderGrow(); renderMatches(); renderLiveStrip(); renderFeed(); renderReels(); renderDiscover(); renderPitches(); renderProfile(); renderMessages();
 }
 fillFilters(); applyTheme(); renderAll();
