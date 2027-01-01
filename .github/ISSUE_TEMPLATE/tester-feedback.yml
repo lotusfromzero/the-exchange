@@ -1,0 +1,17 @@
+name: Tester feedback
+description: Share feedback from testing the exchange
+title: "[Feedback] "
+labels: ["tester-feedback"]
+body:
+  - type: textarea
+    id: feedback
+    attributes:
+      label: What feedback do you have?
+      description: What worked, what was confusing, and what would you change?
+    validations:
+      required: true
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: e.g. iPhone Safari, Windows Chrome
