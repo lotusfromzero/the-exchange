@@ -42,6 +42,7 @@
       <button type="button" class="tab is-active" data-view="feed">Feed</button>
       <button type="button" class="tab" data-view="discover">Discover</button>
       <button type="button" class="tab" data-view="pitches">Pitches <span id="pitchCount" class="badge" aria-label="pending pitches"></span></button>
+      <button type="button" class="tab" data-view="messages">Messages <span id="dmCount" class="badge" aria-label="unread messages"></span></button>
       <button type="button" class="tab" data-view="profile">Profile</button>
     </nav>
 
@@ -96,6 +97,14 @@
         <div id="sentList" class="stack" aria-live="polite"></div>
       </section>
 
+      <!-- MESSAGES -->
+      <section id="view-messages" class="view" aria-labelledby="messagesHeading">
+        <div class="view-head"><h1 id="messagesHeading">Messages</h1>
+        <p>Direct messages with accepted connections and test profiles. Local only in this tester build — nothing is sent.</p></div>
+        <div id="dmList" class="stack" aria-live="polite"></div>
+        <div id="dmThread"></div>
+      </section>
+
       <!-- PROFILE -->
       <section id="view-profile" class="view" aria-labelledby="profileHeading">
         <div class="view-head">
@@ -136,6 +145,7 @@
     <section class="card changelog" aria-labelledby="changelogHeading">
       <h2 id="changelogHeading">What's new</h2>
       <ul>
+        <li><strong>2027-01-01 — Direct messages:</strong> new Messages tab — chat with accepted pitch connections and test profiles, unread badge, block/report. Thank you for testing it 💛</li>
         <li><strong>2027-01-01 — Thank you, testers:</strong> added this thank-you message and changelog, plus a public roadmap (ROADMAP.md) researched from Alignable, LinkedIn, Instagram/Threads, Nextdoor, and BNI-style referral tools.</li>
         <li><strong>2027-01-01 — Tester demo live:</strong> feed, Discover, pitches, and personality profiles with 8 fictional test businesses. No account, no tracking, data stays in your browser.</li>
       </ul>

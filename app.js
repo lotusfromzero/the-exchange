@@ -58,10 +58,11 @@ const TEST_PITCHES = [
   { id:"pitch-2", from:"t-studio", type:"Collab", text:"We film free live sessions for local brands testing new content. Want a 60-second showcase video for your profile?" },
 ];
 
+const TEST_DMS=[{from:"t-bakery",text:"Hey! Loved your profile — Saturday collab sometime? (test message)"},{from:"t-events",text:"Thanks for checking out the market pitch! (test message)"}];
 /* ---------- State (localStorage only) ---------- */
 const defaultState = () => ({
   profile:null, userPosts:[], liked:{}, comments:{}, pitchStatus:{}, sentPitches:[],
-  theme:null, hideTest:false, thanksDismissed:false,
+  theme:null, hideTest:false, thanksDismissed:false, dms:{}, dmRead:{}, blocked:{},
 });
 function loadState(){
   try{
@@ -342,10 +343,66 @@ if(thanksDismiss) thanksDismiss.addEventListener("click", ()=>{
   toast("Thank you for testing 💛");
 });
 
+
+/* ---------- Direct Messages (local only, XSS-safe) ---------- */
+let activeDm=null;
+function dmEligible(bizId){
+  if(state.blocked[bizId]) return false;
+  if(TEST_BUSINESSES.some(b=>b.id===bizId)) return true; // test profiles messageable in tester
+  return false;
+}
+function dmMessages(bizId){
+  const seed=TEST_DMS.filter(m=>m.from===bizId).map(m=>({from:"them",text:m.text,seed:true}));
+  return [...seed, ...(state.dms[bizId]||[])];
+}
+function dmUnread(){
+  if(!state.profile) return 0;
+  return TEST_DMS.filter(m=>!state.dmRead[m.from] && !state.blocked[m.from]).length;
+}
+function renderMessages(){
+  const badge=$("#dmCount"); if(badge) badge.textContent=dmUnread()?String(dmUnread()):"";
+  const list=$("#dmList"); if(!list) return; list.replaceChildren();
+  const thread=$("#dmThread");
+  if(!state.profile){ list.append(el("div","empty","Create a profile first, then message accepted connections and test profiles here.")); thread.replaceChildren(); return; }
+  const acceptedIds=TEST_PITCHES.filter(p=>state.pitchStatus[p.id]==="accepted").map(p=>p.from);
+  const ids=[...new Set([...acceptedIds, ...TEST_DMS.map(m=>m.from), ...Object.keys(state.dms)])].filter(id=>!state.blocked[id]);
+  if(!ids.length){ list.append(el("div","empty","No conversations yet. Accept a pitch to start messaging.")); }
+  ids.forEach(id=>{
+    const biz=bizById(id); if(!biz) return;
+    const msgs=dmMessages(id); const last=msgs[msgs.length-1];
+    const row=el("button","card dm-row"); row.type="button";
+    row.append(bizHeader(biz,true));
+    row.append(el("p","dm-preview", last?last.text:"Say hello"));
+    if(TEST_DMS.some(m=>m.from===id) && !state.dmRead[id]) row.append(el("span","badge","new"));
+    row.addEventListener("click",()=>{activeDm=id; state.dmRead[id]=true; save(); renderMessages();});
+    list.append(row);
+  });
+  thread.replaceChildren();
+  if(activeDm && dmEligible(activeDm)){
+    const biz=bizById(activeDm);
+    const card=el("article","card dm-thread");
+    card.append(bizHeader(biz,true));
+    const actions=el("div","actions");
+    const block=el("button","btn btn-small","Block / report (test)"); block.type="button";
+    block.addEventListener("click",()=>{state.blocked[activeDm]=true; activeDm=null; save(); renderMessages(); toast("Blocked locally — in the real app this reports too");});
+    actions.append(block); card.append(actions);
+    const bubbles=el("div","dm-bubbles");
+    dmMessages(activeDm).forEach(m=>{ const b=el("p","dm-bubble "+(m.from==="me"?"dm-me":"dm-them"), m.text); bubbles.append(b); });
+    card.append(bubbles);
+    const form=el("form","comment-form");
+    const input=el("input"); input.placeholder="Message… (stays in this browser)"; input.maxLength=500; input.setAttribute("aria-label","Message");
+    const send=el("button","btn btn-primary btn-small","Send"); send.type="submit";
+    form.append(input,send);
+    form.addEventListener("submit",e=>{e.preventDefault(); const text=input.value.trim(); if(!text)return;
+      (state.dms[activeDm]||=[]).push({from:"me",text}); save(); renderMessages(); toast("Saved locally — nothing sent");});
+    card.append(form); thread.append(card);
+  }
+}
+
 /* ---------- Init ---------- */
 function renderAll(){
   $("#hideTest").checked = !!state.hideTest;
   renderThanks();
-  renderFeed(); renderDiscover(); renderPitches(); renderProfile();
+  renderFeed(); renderDiscover(); renderPitches(); renderProfile(); renderMessages();
 }
 fillFilters(); applyTheme(); renderAll();
