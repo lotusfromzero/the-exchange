@@ -63,12 +63,15 @@
             </select>
           </div>
           <textarea id="postText" rows="3" maxlength="500" placeholder="Show off your business, or ask for a partner… (create a profile first, in Profile)"></textarea>
+          <label for="postTags">Hashtags <span class="hint">(so owners can find this — # added for you)</span></label>
+          <input id="postTags" maxlength="120" placeholder="coffee, partnership, sponsorship" autocomplete="off" aria-describedby="postTagsPreview">
+          <p id="postTagsPreview" class="hint tag-preview" aria-live="polite"></p>
           <div class="row row-end">
             <span id="postHint" class="hint"></span>
             <button class="btn btn-primary" type="submit">Post locally</button>
           </div>
         </form>
-        <div class="category-bar" data-category-bar aria-label="Filter feed by category"></div>
+        <div class="tag-bar" data-tag-bar aria-label="Filter feed by hashtag"></div>
         <div id="feedList" class="stack" aria-live="polite"></div>
       </section>
 
@@ -76,7 +79,7 @@
       <section id="view-reels" class="view" aria-labelledby="reelsHeading">
         <div class="view-head"><h1 id="reelsHeading">Reels</h1>
         <p>Short showcases from owners. Scroll — each reel is a business and what it is looking for. Animated test reels, no external video.</p></div>
-        <div class="category-bar" data-category-bar aria-label="Filter reels by category"></div>
+        <div class="tag-bar" data-tag-bar aria-label="Filter reels by hashtag"></div>
         <div id="reelFeed" class="reel-feed" aria-label="Business reels, scroll vertically"></div>
         <p class="hint reel-hint">Tip: like, comment, or pitch right from a reel. Thank you for testing Reels 💛</p>
       </section>
@@ -85,10 +88,12 @@
       <section id="view-discover" class="view" aria-labelledby="discoverHeading">
         <div class="view-head">
           <h1 id="discoverHeading">Discover</h1>
-          <p>Browse by category, then refine by industry and what owners are looking for. Category filters your feed and reels too.</p>
+          <p>Search by #hashtag instead of endless categories — tap a trending tag, or search for a specific one. Tags filter Discover, your feed, and reels.</p>
         </div>
-        <div id="categoryGrid" class="category-grid" aria-label="Business categories"></div>
-        <p id="categoryStatus" class="hint category-status" aria-live="polite"></p>
+        <h2 class="subhead tag-head">Trending tags</h2>
+        <label class="tag-search">Search tags <input id="tagSearch" type="search" placeholder="#coffee, #sponsorship, #fitness…" autocomplete="off"></label>
+        <div id="tagGrid" class="tag-grid" aria-label="Trending hashtags"></div>
+        <p id="tagStatus" class="hint tag-status" aria-live="polite"></p>
         <div class="card filters">
           <label>Search <input id="searchInput" type="search" placeholder="Bakery, gym, sponsorship…" autocomplete="off"></label>
           <label>Industry <select id="industryFilter"><option value="">All industries</option></select></label>
@@ -128,11 +133,8 @@
         <form id="profileForm" class="card form">
           <label>Business name * <input id="pName" required maxlength="60" placeholder="e.g. Sunny Side Bakery"></label>
           <label>Handle <input id="pHandle" maxlength="30" placeholder="sunnysidebakery" autocomplete="off"></label>
-          <label>Category
-            <select id="pCategory">
-              <option>Food &amp; Drink</option><option>Fitness</option><option>Retail</option><option>Beauty</option>
-              <option>Events</option><option>Home Services</option><option>Creative</option><option>Professional</option><option>Other</option>
-            </select>
+          <label>Hashtags <span class="hint">(# added for you — how owners find you)</span>
+            <input id="pTags" maxlength="160" placeholder="bakery, partnership, local" autocomplete="off">
           </label>
           <label>Industry
             <select id="pIndustry">
@@ -164,7 +166,7 @@
     <section class="card changelog" aria-labelledby="changelogHeading">
       <h2 id="changelogHeading">What's new</h2>
       <ul>
-        <li><strong>2027-01-01 — Categories:</strong> browse Food &amp; Drink, Fitness, Retail, Beauty, Events, Home Services, Creative, Professional, and Other — with counts, filtering Discover, feed posts, and reels. Pick your category in your profile. Thank you for testing 💛</li>
+        <li><strong>2027-01-01 — Hashtags, not categories:</strong> posts, reels, and profiles now carry #tags you choose — tap any tag (or search trending tags in Discover) to filter feed, reels, and Discover to exactly what you need. Add tags when you post or edit your profile; the # is added for you. Thank you for testing 💛</li>
         <li><strong>2027-01-01 — Reels:</strong> new Reels tab — smooth vertical showcases for all 8 test businesses, like/comment/pitch from each reel. Thank you for testing 💛</li>
         <li><strong>2027-01-01 — Direct messages:</strong> new Messages tab — chat with accepted pitch connections and test profiles, unread badge, block/report. Thank you for testing it 💛</li>
         <li><strong>2027-01-01 — Thank you, testers:</strong> added this thank-you message and changelog, plus a public roadmap (ROADMAP.md) researched from Alignable, LinkedIn, Instagram/Threads, Nextdoor, and BNI-style referral tools.</li>

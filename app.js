@@ -10,46 +10,46 @@ const STORE_KEY = "the-exchange-tester-v1";
 
 /* ---------- Fictional test businesses (badged in the UI) ---------- */
 const TEST_BUSINESSES = [
-  { id:"t-bakery", category:"Food & Drink", name:"Crumb & Craft Bakery", handle:"crumbandcraft", industry:"Bakery / café", location:"Online", color:"#e86a92",
+  { id:"t-bakery", tags:["bakery","coffee","partnership","local"], name:"Crumb & Craft Bakery", handle:"crumbandcraft", industry:"Bakery / café", location:"Online", color:"#e86a92",
     vibe:["warm","early riser","community-first"], founder:"Started in a home kitchen; still taste-tests every batch.",
     lookingFor:"Partnerships", bring:"Weekend foot traffic, a loyal local following, and very good croissants." },
-  { id:"t-gym", category:"Fitness", name:"Northside Strength Club", handle:"northsidestrength", industry:"Fitness", location:"Online", color:"#3a86ff",
+  { id:"t-gym", tags:["fitness","sponsorship","wellness","community"], name:"Northside Strength Club", handle:"northsidestrength", industry:"Fitness", location:"Online", color:"#3a86ff",
     vibe:["no-ego","coach-led","beginner friendly"], founder:"Former physio who believes strength is for everybody.",
     lookingFor:"Sponsorships", bring:"300+ members, class space for pop-ups, and content-ready training floor." },
-  { id:"t-coffee", category:"Food & Drink", name:"Slow Roast Co.", handle:"slowroastco", industry:"Coffee", location:"Online", color:"#9c6644",
+  { id:"t-coffee", tags:["coffee","bakery","wholesale","partnership"], name:"Slow Roast Co.", handle:"slowroastco", industry:"Coffee", location:"Online", color:"#9c6644",
     vibe:["craft","transparent sourcing","quietly nerdy"], founder:"Roasts in small batches and publishes every origin note.",
     lookingFor:"Suppliers", bring:"Wholesale accounts, tasting events, and a subscription list that actually opens emails." },
-  { id:"t-vintage", category:"Retail", name:"Second Story Vintage", handle:"secondstoryvintage", industry:"Retail", location:"Online", color:"#8338ec",
+  { id:"t-vintage", tags:["retail","vintage","sustainable","collab"], name:"Second Story Vintage", handle:"secondstoryvintage", industry:"Retail", location:"Online", color:"#8338ec",
     vibe:["curated","sustainable","story-driven"], founder:"Every piece gets a card with where it came from.",
     lookingFor:"Collabs", bring:"Styling shoots, a photogenic shop corner, and vintage-obsessed regulars." },
-  { id:"t-skincare", category:"Beauty", name:"Plain & Simple Skin", handle:"plainandsimpleskin", industry:"Beauty", location:"Online", color:"#2a9d8f",
+  { id:"t-skincare", tags:["beauty","skincare","partnership","wellness"], name:"Plain & Simple Skin", handle:"plainandsimpleskin", industry:"Beauty", location:"Online", color:"#2a9d8f",
     vibe:["minimal","ingredient-honest","calm"], founder:"Formulator who lists percentages on the front label.",
     lookingFor:"Partnerships", bring:"Samples for bundles, an engaged skincare-nerd audience, retail-ready packaging." },
-  { id:"t-events", category:"Events", name:"Gather Round Events", handle:"gatherroundevents", industry:"Events", location:"Online", color:"#fb8500",
+  { id:"t-events", tags:["events","sponsorship","market","local"], name:"Gather Round Events", handle:"gatherroundevents", industry:"Events", location:"Online", color:"#fb8500",
     vibe:["organised chaos","joy-first","reliable"], founder:"Plans markets and launch nights; owns way too many fairy lights.",
     lookingFor:"Sponsorships", bring:"Monthly markets with vendor slots, stage time, and sponsor signage." },
-  { id:"t-handyman", category:"Home Services", name:"Fix-It Felix Home Services", handle:"fixitfelixhomes", industry:"Home services", location:"Online", color:"#606c38",
+  { id:"t-handyman", tags:["homeservices","local","renovation"], name:"Fix-It Felix Home Services", handle:"fixitfelixhomes", industry:"Home services", location:"Online", color:"#606c38",
     vibe:["punctual","plain-spoken","guaranteed work"], founder:"Third-generation tradesperson; quotes in writing, always.",
     lookingFor:"Customers", bring:"A trusted local reputation and before/after content people actually share." },
-  { id:"t-studio", category:"Creative", name:"Basement Tapes Studio", handle:"basementtapesstudio", industry:"Creative studio", location:"Online", color:"#22223b",
+  { id:"t-studio", tags:["creative","music","collab","video"], name:"Basement Tapes Studio", handle:"basementtapesstudio", industry:"Creative studio", location:"Online", color:"#22223b",
     vibe:["analog warmth","artist-first","late-night"], founder:"Records local bands to tape, then mixes for streaming.",
     lookingFor:"Collabs", bring:"Studio time, live-session video, and a roster of emerging artists." },
 ];
 
 const TEST_POSTS = [
-  { id:"p1", biz:"t-bakery", type:"Partnership ask", likes:24, text:"Looking for a coffee partner for Saturday mornings — you pour, we bake, we split the queue. Who's in?", comments:[["slowroastco","We roast 10 minutes away. Pitch incoming."]] },
-  { id:"p2", biz:"t-gym", type:"Showcase", likes:41, text:"New 6am beginner strength class is full for the third week running. Small groups, big confidence.", comments:[] },
-  { id:"p3", biz:"t-coffee", type:"Behind the scenes", likes:18, text:"Cupping three new origins today. The washed Ethiopian is winning by a landslide.", comments:[["crumbandcraft","Save us a bag for pastry pairing?"]] },
-  { id:"p4", biz:"t-vintage", type:"Milestone", likes:57, text:"1,000 pieces rehomed instead of landfilled. Thank you to everyone who shops second story first.", comments:[] },
-  { id:"p5", biz:"t-skincare", type:"Partnership ask", likes:15, text:"Bundling our travel minis with complementary brands for a spring self-care box. Small runs welcome.", comments:[] },
-  { id:"p6", biz:"t-events", type:"Sponsorship ask", likes:33, text:"Spring makers market: two headline sponsor spots left. Your logo on the stage, the map, and 2,000 tote bags.", comments:[["plainandsimpleskin","Interested — sending a pitch."]] },
-  { id:"p7", biz:"t-handyman", type:"Showcase", likes:29, text:"Before/after: a 1970s bathroom, back to studs and rebuilt in nine days. Written quote honoured to the cent.", comments:[] },
-  { id:"p8", biz:"t-studio", type:"Collab ask", likes:22, text:"Free live-session filming for one local act this month — we want to test the new room. Tag someone ready.", comments:[] },
-  { id:"p9", biz:"t-bakery", type:"Milestone", likes:64, text:"Sold out by 11am three Saturdays in a row. Time to hire baker number two.", comments:[["gatherroundevents","Market stall with us next month?"]] },
-  { id:"p10", biz:"t-gym", type:"Sponsorship ask", likes:12, text:"Sponsoring our charity lift-a-thon gets your brand on every athlete tee and our livestream overlay.", comments:[] },
-  { id:"p11", biz:"t-vintage", type:"Behind the scenes", likes:38, text:"Estate-sale haul day: 40s workwear, a perfect denim jacket, and one very mysterious hat.", comments:[] },
-  { id:"p12", biz:"t-events", type:"Showcase", likes:47, text:"Last night's launch party: 180 guests, zero queues, one unforgettable confetti moment.", comments:[] },
-  { id:"p13", biz:"t-studio", type:"Milestone", likes:51, text:"First record mixed here just passed 100k streams. Recorded to tape, loved worldwide.", comments:[["secondstoryvintage","Wardrobe for the next video? On us."]] },
+  { id:"p1", biz:"t-bakery", type:"Partnership ask", likes:24, tags:["partnership","coffee","bakery","local"], text:"Looking for a coffee partner for Saturday mornings — you pour, we bake, we split the queue. Who's in?", comments:[["slowroastco","We roast 10 minutes away. Pitch incoming."]] },
+  { id:"p2", biz:"t-gym", type:"Showcase", likes:41, tags:["fitness","wellness","community"], text:"New 6am beginner strength class is full for the third week running. Small groups, big confidence.", comments:[] },
+  { id:"p3", biz:"t-coffee", type:"Behind the scenes", likes:18, tags:["coffee","wholesale","behindthescenes"], text:"Cupping three new origins today. The washed Ethiopian is winning by a landslide.", comments:[["crumbandcraft","Save us a bag for pastry pairing?"]] },
+  { id:"p4", biz:"t-vintage", type:"Milestone", likes:57, tags:["retail","vintage","sustainable"], text:"1,000 pieces rehomed instead of landfilled. Thank you to everyone who shops second story first.", comments:[] },
+  { id:"p5", biz:"t-skincare", type:"Partnership ask", likes:15, tags:["beauty","skincare","partnership"], text:"Bundling our travel minis with complementary brands for a spring self-care box. Small runs welcome.", comments:[] },
+  { id:"p6", biz:"t-events", type:"Sponsorship ask", likes:33, tags:["events","sponsorship","market"], text:"Spring makers market: two headline sponsor spots left. Your logo on the stage, the map, and 2,000 tote bags.", comments:[["plainandsimpleskin","Interested — sending a pitch."]] },
+  { id:"p7", biz:"t-handyman", type:"Showcase", likes:29, tags:["homeservices","renovation","local"], text:"Before/after: a 1970s bathroom, back to studs and rebuilt in nine days. Written quote honoured to the cent.", comments:[] },
+  { id:"p8", biz:"t-studio", type:"Collab ask", likes:22, tags:["creative","music","collab","video"], text:"Free live-session filming for one local act this month — we want to test the new room. Tag someone ready.", comments:[] },
+  { id:"p9", biz:"t-bakery", type:"Milestone", likes:64, tags:["bakery","local","hiring"], text:"Sold out by 11am three Saturdays in a row. Time to hire baker number two.", comments:[["gatherroundevents","Market stall with us next month?"]] },
+  { id:"p10", biz:"t-gym", type:"Sponsorship ask", likes:12, tags:["fitness","sponsorship","charity"], text:"Sponsoring our charity lift-a-thon gets your brand on every athlete tee and our livestream overlay.", comments:[] },
+  { id:"p11", biz:"t-vintage", type:"Behind the scenes", likes:38, tags:["vintage","retail","behindthescenes"], text:"Estate-sale haul day: 40s workwear, a perfect denim jacket, and one very mysterious hat.", comments:[] },
+  { id:"p12", biz:"t-events", type:"Showcase", likes:47, tags:["events","local"], text:"Last night's launch party: 180 guests, zero queues, one unforgettable confetti moment.", comments:[] },
+  { id:"p13", biz:"t-studio", type:"Milestone", likes:51, tags:["music","creative","milestone"], text:"First record mixed here just passed 100k streams. Recorded to tape, loved worldwide.", comments:[["secondstoryvintage","Wardrobe for the next video? On us."]] },
 ];
 
 /* Inbox pitches appear once the tester creates a profile (mirrors the prototype). */
@@ -58,37 +58,44 @@ const TEST_PITCHES = [
   { id:"pitch-2", from:"t-studio", type:"Collab", text:"We film free live sessions for local brands testing new content. Want a 60-second showcase video for your profile?" },
 ];
 
-/* ---------- Categories (filter Discover, feed posts, and reels) ---------- */
-const CATEGORIES=[
-  {label:"Food & Drink",icon:"☕",industries:["Bakery / café","Coffee","Restaurant"]},
-  {label:"Fitness",icon:"💪",industries:["Fitness"]},
-  {label:"Retail",icon:"🛍️",industries:["Retail"]},
-  {label:"Beauty",icon:"✨",industries:["Beauty"]},
-  {label:"Events",icon:"🎪",industries:["Events"]},
-  {label:"Home Services",icon:"🔧",industries:["Home services"]},
-  {label:"Creative",icon:"🎨",industries:["Creative studio"]},
-  {label:"Professional",icon:"💼",industries:["Professional"]},
-  {label:"Other",icon:"🧩",industries:["Other"]},
-];
-const categoryForIndustry=(industry)=>{
-  const hit=CATEGORIES.find(c=>c.industries.includes(industry));
-  return hit?hit.label:"Other";
-};
-const categoryOf=(biz)=>biz?(biz.category||categoryForIndustry(biz.industry)):"Other";
-const inSelectedCategory=(biz)=>!state.selectedCategory||categoryOf(biz)===state.selectedCategory;
+/* ---------- Hashtags (filter Discover, feed posts, and reels) ----------
+   Owners tag posts/profiles/reels themselves, so search stays specific
+   without hundreds of fixed categories. Tags are validated to lowercase
+   letters/numbers/underscore only and rendered with textContent (XSS-safe). */
+const TAG_RE=/^[a-z0-9_]{2,30}$/;
+const normalizeTag=(raw)=>String(raw||"").trim().replace(/^#+/,"").toLowerCase().replace(/\s+/g,"").replace(/[^a-z0-9_]+$/,"");
+const validTag=(tag)=>TAG_RE.test(tag);
+function parseTags(input,max=8){
+  const seen=new Set(), out=[];
+  String(input||"").split(/[\s,]+/).forEach(part=>{
+    const tag=normalizeTag(part);
+    if(validTag(tag)&&!seen.has(tag)&&out.length<max){seen.add(tag);out.push(tag);}
+  });
+  return out;
+}
+const tagsInText=(text)=>parseTags((String(text||"").match(/#[A-Za-z0-9_]+/g)||[]).join(" "));
+const tagsOfBiz=(biz)=>biz?parseTags((biz.tags||[]).join(" ")):[];
+const tagsOfPost=(post)=>parseTags([...(post.tags||[]),...tagsInText(post.text)].join(" "));
+const bizHasTag=(biz,tag)=>!tag||tagsOfBiz(biz).includes(tag);
+const postHasTag=(post,tag)=>!tag||tagsOfPost(post).includes(tag)||bizHasTag(bizById(post.biz),tag);
 
 const TEST_DMS=[{from:"t-bakery",text:"Hey! Loved your profile — Saturday collab sometime? (test message)"},{from:"t-events",text:"Thanks for checking out the market pitch! (test message)"}];
 /* ---------- State (localStorage only) ---------- */
 const defaultState = () => ({
   profile:null, userPosts:[], liked:{}, comments:{}, pitchStatus:{}, sentPitches:[],
-  theme:null, hideTest:false, thanksDismissed:false, dms:{}, dmRead:{}, blocked:{}, reelLiked:{}, reelComments:{}, selectedCategory:"",
+  theme:null, hideTest:false, thanksDismissed:false, dms:{}, dmRead:{}, blocked:{}, reelLiked:{}, reelComments:{}, selectedTag:"",
 });
 function loadState(){
   try{
     const raw = localStorage.getItem(STORE_KEY);
     if(!raw) return defaultState();
     const parsed = JSON.parse(raw);
-    return Object.assign(defaultState(), (parsed && typeof parsed === "object") ? parsed : {});
+    const merged=Object.assign(defaultState(), (parsed && typeof parsed === "object") ? parsed : {});
+    delete merged.selectedCategory; // categories replaced by hashtags
+    if(!validTag(merged.selectedTag||"")) merged.selectedTag="";
+    if(merged.profile) merged.profile.tags=tagsOfBiz(merged.profile);
+    merged.userPosts=(merged.userPosts||[]).map(p=>({...p,tags:tagsOfPost(p)}));
+    return merged;
   }catch{ return defaultState(); }
 }
 let state = loadState();
@@ -117,7 +124,7 @@ function bizHeader(biz, isTest){
   av.setAttribute("aria-hidden","true");
   const mid = el("div");
   mid.append(el("p","biz-name", biz.name));
-  mid.append(el("p","biz-meta", `@${biz.handle || "yourbusiness"} · ${categoryOf(biz)} · ${biz.industry}${biz.location ? " · "+biz.location : ""}`));
+  mid.append(el("p","biz-meta", `@${biz.handle || "yourbusiness"} · ${biz.industry}${biz.location ? " · "+biz.location : ""}`));
   head.append(av, mid);
   if(isTest) head.append(el("span","test-badge","Test profile"));
   return head;
@@ -149,14 +156,15 @@ function allPosts(){
 }
 function renderFeed(){
   const list = $("#feedList"); list.replaceChildren();
-  const posts = allPosts().filter(p => !(state.hideTest && p.biz!=="me") && inSelectedCategory(bizById(p.biz)));
-  if(!posts.length){ list.append(el("div","empty", state.selectedCategory?`No ${state.selectedCategory} posts yet. Tap All to see every category.`:"Nothing here yet. Create a profile and post, or un-hide test profiles in Discover.")); return; }
+  const posts = allPosts().filter(p => !(state.hideTest && p.biz!=="me") && postHasTag(p,state.selectedTag));
+  if(!posts.length){ list.append(el("div","empty", state.selectedTag?`No #${state.selectedTag} posts yet. Tap All tags to see everything.`:"Nothing here yet. Create a profile and post, or un-hide test profiles in Discover.")); return; }
   posts.forEach(post=>{
     const biz = bizById(post.biz); if(!biz) return;
     const card = el("article","card");
     card.append(bizHeader(biz, post.biz!=="me"));
     card.append(cover(biz, post.type));
     card.append(el("p","post-text", post.text));
+    card.append(hashtagRow(tagsOfPost(post)));
     const liked = !!state.liked[post.id];
     const actions = el("div","actions");
     const likeBtn = el("button","btn btn-small", `${liked?"♥":"♡"} ${post.likes + (liked?1:0)}`);
@@ -202,9 +210,10 @@ function fillFilters(){
 function businessCard(biz, isTest){
   const card = el("article","card");
   card.append(bizHeader(biz, isTest));
-  card.append(cover(biz, categoryOf(biz)+" · "+biz.industry));
+  card.append(cover(biz, biz.industry));
   if(biz.founder) card.append(el("p",null,biz.founder));
   card.append(tagsRow(biz.vibe));
+  card.append(hashtagRow(tagsOfBiz(biz)));
   const kv = el("div","kv");
   const a = el("div"); a.append(el("b",null,"Looking for"), document.createTextNode(biz.lookingFor||"—"));
   const b = el("div"); b.append(el("b",null,"Brings to the table"), document.createTextNode(biz.bring||"—"));
@@ -219,40 +228,62 @@ function businessCard(biz, isTest){
   }
   return card;
 }
-function categoryCounts(){
-  const counts={}; CATEGORIES.forEach(c=>counts[c.label]=0);
-  TEST_BUSINESSES.forEach(b=>{ if(!state.hideTest) counts[categoryOf(b)]++; });
-  if(state.profile) counts[categoryOf(state.profile)]++;
+function tagCounts(){
+  const counts={};
+  const add=(tag)=>{counts[tag]=(counts[tag]||0)+1;};
+  if(!state.hideTest){
+    TEST_BUSINESSES.forEach(b=>tagsOfBiz(b).forEach(add));
+    TEST_POSTS.forEach(p=>tagsOfPost(p).forEach(add));
+  }
+  if(state.profile) tagsOfBiz(state.profile).forEach(add);
+  state.userPosts.forEach(p=>tagsOfPost(p).forEach(add));
   return counts;
 }
-function setCategory(label){
-  state.selectedCategory = state.selectedCategory===label ? "" : label;
+const trendingTags=()=>Object.entries(tagCounts()).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]));
+function setTag(tag){
+  const clean=normalizeTag(tag);
+  state.selectedTag = state.selectedTag===clean ? "" : (validTag(clean)?clean:"");
   save(); renderAll();
   if(document.querySelector("#view-reels")?.classList.contains("is-active")) startReels();
-  if(label) toast(state.selectedCategory?`Showing ${label}`:"Showing all categories");
+  toast(state.selectedTag?`Showing #${state.selectedTag}`:"Showing all tags");
 }
-function categoryChip(label,icon,count,grid){
-  const active=(label==="All"&&!state.selectedCategory)||state.selectedCategory===label;
-  const btn=el("button","category-chip"+(grid?" category-card":"")+(active?" is-active":""));
+function tagChip(tag,count,grid){
+  const active=tag?state.selectedTag===tag:!state.selectedTag;
+  const btn=el("button","tag-chip"+(grid?" tag-card":"")+(active?" is-active":""));
   btn.type="button"; btn.setAttribute("aria-pressed",String(active));
-  btn.append(el("span","category-icon",icon), el("span","category-label",label), el("span","category-count",String(count)));
-  btn.addEventListener("click",()=>setCategory(label==="All"?"":label));
+  btn.append(el("span","tag-label",tag?"#"+tag:"All tags"));
+  if(count!==undefined) btn.append(el("span","tag-count",String(count)));
+  btn.addEventListener("click",()=>setTag(tag));
   return btn;
 }
-function renderCategories(){
-  const counts=categoryCounts();
-  const total=Object.values(counts).reduce((a,b)=>a+b,0);
-  document.querySelectorAll("[data-category-bar]").forEach(bar=>{
-    bar.replaceChildren(categoryChip("All","✦",total,false),
-      ...CATEGORIES.map(c=>categoryChip(c.label,c.icon,counts[c.label],false)));
+function hashtagRow(tags){
+  const row=el("div","hashtags");
+  (tags||[]).forEach(tag=>{
+    const btn=el("button","hashtag"+(state.selectedTag===tag?" is-active":""),"#"+tag);
+    btn.type="button"; btn.setAttribute("aria-label","Filter by #"+tag);
+    btn.addEventListener("click",()=>setTag(tag));
+    row.append(btn);
   });
-  const grid=$("#categoryGrid");
-  if(grid) grid.replaceChildren(categoryChip("All","✦",total,true),
-    ...CATEGORIES.map(c=>categoryChip(c.label,c.icon,counts[c.label],true)));
-  const status=$("#categoryStatus");
-  if(status) status.textContent=state.selectedCategory
-    ? `Filtering Discover, feed, and reels: ${state.selectedCategory} (${counts[state.selectedCategory]||0} ${counts[state.selectedCategory]===1?"business":"businesses"}). Tap it again or All to clear.`
-    : "Showing all categories across Discover, feed, and reels.";
+  return row;
+}
+function renderTags(){
+  const trending=trendingTags();
+  document.querySelectorAll("[data-tag-bar]").forEach(bar=>{
+    bar.replaceChildren(tagChip("",undefined,false),
+      ...trending.slice(0,14).map(([tag,count])=>tagChip(tag,count,false)));
+  });
+  const query=normalizeTag($("#tagSearch")?.value||"");
+  const shown=query?trending.filter(([tag])=>tag.includes(query)):trending;
+  const grid=$("#tagGrid");
+  if(grid){
+    grid.replaceChildren(tagChip("",undefined,true),
+      ...shown.map(([tag,count])=>tagChip(tag,count,true)));
+    if(query&&!shown.length) grid.append(el("div","empty",`No tags match #${query} yet — post with it and start the tag.`));
+  }
+  const status=$("#tagStatus");
+  if(status) status.textContent=state.selectedTag
+    ? `Filtering Discover, feed, and reels: #${state.selectedTag}. Tap it again or All tags to clear.`
+    : "Tap a trending tag to filter Discover, feed, and reels — or search for a specific one.";
 }
 function renderDiscover(){
   const q = $("#searchInput").value.trim().toLowerCase();
@@ -262,17 +293,23 @@ function renderDiscover(){
   if(state.profile) items.unshift({biz:state.profile,isTest:false});
   items = items.filter(({biz,isTest})=>{
     if(state.hideTest && isTest) return false;
-    if(!inSelectedCategory(biz)) return false;
+    if(!bizHasTag(biz,state.selectedTag)) return false;
     if(ind && biz.industry!==ind) return false;
     if(look && biz.lookingFor!==look) return false;
     if(q && !JSON.stringify(biz).toLowerCase().includes(q)) return false;
     return true;
   });
-  if(!items.length){ list.append(el("div","empty", state.selectedCategory?`No ${state.selectedCategory} businesses match yet — create the first profile in this category, or tap All.`:"No businesses match. Try clearing a filter.")); return; }
+  if(!items.length){ list.append(el("div","empty", state.selectedTag?`No businesses tagged #${state.selectedTag} yet — add it to your profile, or tap All tags.`:"No businesses match. Try clearing a filter.")); return; }
   items.forEach(({biz,isTest})=>list.append(businessCard(biz,isTest)));
 }
 ["searchInput","industryFilter","lookingFilter"].forEach(id=>
   document.getElementById(id).addEventListener("input", renderDiscover));
+$("#tagSearch").addEventListener("input", renderTags);
+$("#tagSearch").addEventListener("keydown",(e)=>{
+  if(e.key!=="Enter") return;
+  const tag=normalizeTag(e.target.value);
+  if(validTag(tag)&&tagCounts()[tag]) setTag(tag);
+});
 $("#hideTest").addEventListener("change", (e)=>{ state.hideTest=e.target.checked; save(); renderAll(); });
 
 /* ---------- Pitches ---------- */
@@ -343,7 +380,7 @@ function renderProfile(){
   const p = state.profile || {};
   $("#pName").value=p.name||""; $("#pHandle").value=p.handle||"";
   if(p.industry) $("#pIndustry").value=p.industry;
-  $("#pCategory").value=categoryOf(p.name?p:{industry:$("#pIndustry").value});
+  $("#pTags").value=tagsOfBiz(p).join(", ");
   $("#pLocation").value=p.location||""; $("#pColor").value=p.color||"#e86a92";
   $("#pVibe").value=(p.vibe||[]).join(", "); $("#pFounder").value=p.founder||"";
   if(p.lookingFor) $("#pLooking").value=p.lookingFor;
@@ -354,7 +391,7 @@ $("#profileForm").addEventListener("submit", (e)=>{
   const name = $("#pName").value.trim(); if(!name) return;
   const handle = ($("#pHandle").value.trim() || name).toLowerCase().replace(/[^a-z0-9_]/g,"").slice(0,30) || "mybusiness";
   state.profile = {
-    id:"me", name, handle, category:$("#pCategory").value, industry:$("#pIndustry").value,
+    id:"me", name, handle, tags:parseTags($("#pTags").value), industry:$("#pIndustry").value,
     location:$("#pLocation").value.trim(), color:$("#pColor").value,
     vibe:$("#pVibe").value.split(",").map(s=>s.trim()).filter(Boolean).slice(0,6),
     founder:$("#pFounder").value.trim(), lookingFor:$("#pLooking").value,
@@ -362,13 +399,17 @@ $("#profileForm").addEventListener("submit", (e)=>{
   };
   save(); renderAll(); toast("Profile saved locally — check Pitches, two test businesses pitched you");
 });
-$("#pIndustry").addEventListener("change",(e)=>{ $("#pCategory").value=categoryForIndustry(e.target.value); });
+$("#postTags").addEventListener("input",(e)=>{
+  const tags=parseTags(e.target.value,5);
+  $("#postTagsPreview").textContent=tags.length?tags.map(t=>"#"+t).join(" "):"Letters, numbers, underscores — 2–30 characters each, up to 5.";
+});
 $("#composer").addEventListener("submit", (e)=>{
   e.preventDefault();
   if(!state.profile){ toast("Create a profile first"); switchView("profile"); return; }
   const text = $("#postText").value.trim(); if(!text) return;
-  state.userPosts.unshift({ id:"mine-"+Date.now(), type:$("#postType").value, text, likes:0, comments:[] });
-  $("#postText").value=""; save(); renderFeed(); toast("Posted locally");
+  const tags=parseTags([...parseTags($("#postTags").value,5),...tagsInText(text)].join(" "),5);
+  state.userPosts.unshift({ id:"mine-"+Date.now(), type:$("#postType").value, text, tags, likes:0, comments:[] });
+  $("#postText").value=""; $("#postTags").value=""; $("#postTagsPreview").textContent=""; save(); renderAll(); toast("Posted locally");
 });
 $("#clearData").addEventListener("click", ()=>{
   if(!confirm("Erase your profile, posts, pitches and likes from this browser?")) return;
@@ -513,8 +554,8 @@ function startReels(){
 function stopReels(){ if(reelRaf) cancelAnimationFrame(reelRaf); reelRaf=null; activeReelCanvas=null; }
 function renderReels(){
   const feed=$("#reelFeed"); if(!feed) return; feed.replaceChildren();
-  const reelBiz=TEST_BUSINESSES.filter(b=>inSelectedCategory(b)&&!state.hideTest);
-  if(!reelBiz.length){ feed.append(el("div","empty reel-empty", state.selectedCategory?`No ${state.selectedCategory} reels yet. Tap All above to see every reel.`:"Reels are hidden while test profiles are hidden.")); }
+  const reelBiz=TEST_BUSINESSES.filter(b=>bizHasTag(b,state.selectedTag)&&!state.hideTest);
+  if(!reelBiz.length){ feed.append(el("div","empty reel-empty", state.selectedTag?`No #${state.selectedTag} reels yet. Tap All tags above to see every reel.`:"Reels are hidden while test profiles are hidden.")); }
   reelBiz.forEach(biz=>{
     const card=el("article","reel"); card.dataset.biz=biz.id;
     card.setAttribute("aria-label",`Reel from ${biz.name}, looking for ${biz.lookingFor}`);
@@ -524,7 +565,8 @@ function renderReels(){
     const overlay=el("div","reel-overlay");
     overlay.append(bizHeader(biz,true));
     overlay.append(el("p","reel-ask",REEL_HOOKS[biz.id]||biz.founder));
-    overlay.append(el("span","reel-looking",categoryOf(biz)+" · Looking for: "+biz.lookingFor));
+    overlay.append(el("span","reel-looking","Looking for: "+biz.lookingFor));
+    overlay.append(hashtagRow(tagsOfBiz(biz)));
     const tags=el("div","reel-tags"); (biz.vibe||[]).forEach(v=>tags.append(el("span",null,v)));
     overlay.append(tags);
     // right rail
@@ -584,7 +626,7 @@ function renderReels(){
 function renderAll(){
   $("#hideTest").checked = !!state.hideTest;
   renderThanks();
-  renderCategories();
+  renderTags();
   renderFeed(); renderReels(); renderDiscover(); renderPitches(); renderProfile(); renderMessages();
 }
 fillFilters(); applyTheme(); renderAll();
