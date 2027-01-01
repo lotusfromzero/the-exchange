@@ -143,7 +143,7 @@ function tagsRow(tags){
 
 /* ---------- Views ---------- */
 function switchView(name){
-  document.querySelectorAll(".tab").forEach(t=>t.classList.toggle("is-active", t.dataset.view===name));
+  document.querySelectorAll(".tab").forEach(t=>{const on=t.dataset.view===name;t.classList.toggle("is-active",on);t.setAttribute("aria-selected",String(on));});
   document.querySelectorAll(".view").forEach(v=>v.classList.toggle("is-active", v.id==="view-"+name));
   if(name==="reels") startReels(); else stopReels();
 }
@@ -322,6 +322,16 @@ function openPitch(biz){
   const dlg = $("#pitchDialog");
   if(typeof dlg.showModal === "function") dlg.showModal(); else dlg.setAttribute("open","");
 }
+const PITCH_TEMPLATES={
+ partner:(b)=>`Hi ${b.name} — I love what you're building. Idea: a small partnership where we each bring something clear (audience, space, product, or content) and test it once, low-risk. I bring: ${state.profile?.bring||"[what you bring]"}. Open to a 15-minute chat this week?`,
+ sponsor:(b)=>`Hi ${b.name} — sponsorship idea with clear value both ways: visibility to our audience, content, and a simple recap after. Budget/timing flexible for a first test. I bring: ${state.profile?.bring||"[audience / reach]"}. Worth a quick look?`,
+ collab:(b)=>`Hi ${b.name} — collab idea: we create one piece of content / one bundle together, post it to both audiences, and see what happens. I bring: ${state.profile?.bring||"[skills / audience]"}. Want to try a small first version?`,
+ intro:(b)=>`Hi ${b.name} — fellow owner here. I'm looking for ${String(state.profile?.lookingFor||"partners").toLowerCase()} and your profile stood out (${(b.vibe||[]).join(", ")}). No hard pitch — just wanted to connect and see if there's a fit.`,
+};
+$("#pitchTemplate")?.addEventListener("change",e=>{
+  const make=PITCH_TEMPLATES[e.target.value];
+  if(make&&pitchTarget){$("#pitchMessage").value=make(pitchTarget);$("#pitchMessage").focus();}
+});
 $("#pitchForm").addEventListener("submit", (e)=>{
   const action = e.submitter && e.submitter.value;
   if(action !== "send" || !pitchTarget) return;
@@ -622,11 +632,73 @@ function renderReels(){
   feed.querySelectorAll(".reel").forEach(r=>reelObserver.observe(r));
 }
 
+/* ---------- Onboarding, profile strength, suggested matches ----------
+   Research-backed: short 3-5 step checklists with progress beat long tours;
+   complete profiles + explained matches build trust (Alignable/LinkedIn patterns). */
+function profileStrength(p=state.profile){
+  if(!p) return {score:0,missing:["Create your profile"]};
+  const checks=[[!!p.name,"Business name"],[!!p.handle,"Handle"],[tagsOfBiz(p).length>=2,"2+ hashtags"],[!!p.founder,"Founder note"],[!!p.lookingFor,"Looking for"],[!!p.bring,"Bring to the table"],[(p.vibe||[]).length>=2,"Vibe tags"],[!!p.location,"Location (general)"]];
+  const done=checks.filter(c=>c[0]).length;
+  return {score:Math.round(done/checks.length*100),missing:checks.filter(c=>!c[0]).map(c=>c[1])};
+}
+function onboardingSteps(){
+  const accepted=Object.values(state.pitchStatus).includes("accepted");
+  return [
+    {label:"Create your business profile",done:!!state.profile,view:"profile",cta:"Create profile"},
+    {label:"Add #tags + what you bring",done:profileStrength().score>=75,view:"profile",cta:"Strengthen profile"},
+    {label:"Send or accept a pitch",done:state.sentPitches.length>0||accepted,view:"discover",cta:"Find a match"},
+    {label:"Say hello in Messages",done:Object.keys(state.dms).length>0,view:"messages",cta:"Open messages"},
+  ];
+}
+function renderOnboarding(){
+  const wrap=$("#onboarding"); if(!wrap) return; wrap.replaceChildren();
+  const steps=onboardingSteps(), done=steps.filter(s=>s.done).length, pct=Math.round(done/steps.length*100);
+  const head=el("div","onboard-head");
+  head.append(el("h2",null,done===steps.length?"You're in 💛":"Start here — 4 steps"));
+  head.append(el("span","status",pct+"%"));
+  wrap.append(head);
+  const bar=el("div","progress"); bar.setAttribute("role","progressbar"); bar.setAttribute("aria-valuenow",String(pct)); bar.setAttribute("aria-valuemin","0"); bar.setAttribute("aria-valuemax","100"); bar.setAttribute("aria-label","Onboarding progress");
+  const fill=el("span"); fill.style.width=pct+"%"; bar.append(fill); wrap.append(bar);
+  if(done===steps.length){wrap.append(el("p","hint","Checklist complete. Thank you for testing — tell us what felt confusing in a GitHub issue."));return;}
+  const list=el("ol","onboard-list");
+  steps.forEach(step=>{
+    const li=el("li","onboard-item"+(step.done?" is-done":""));
+    li.append(el("span","onboard-check",step.done?"✓":"○"),el("span",null,step.label));
+    if(!step.done){const b=el("button","btn btn-small",step.cta);b.type="button";b.addEventListener("click",()=>switchView(step.view));li.append(b);}
+    list.append(li);
+  });
+  wrap.append(list);
+  const st=profileStrength();
+  if(state.profile) wrap.append(el("p","hint",`Profile strength ${st.score}%${st.missing.length?" — add: "+st.missing.join(", "):" — looking strong."}`));
+}
+function matchScore(biz){
+  if(!state.profile) return {score:0,why:["Create a profile for personalised matches"]};
+  const mine=new Set(tagsOfBiz(state.profile)), theirs=tagsOfBiz(biz);
+  const shared=theirs.filter(t=>mine.has(t));
+  let score=shared.length*30; const why=[];
+  if(shared.length) why.push("Shared "+shared.map(t=>"#"+t).join(" "));
+  const want=String(state.profile.lookingFor||"").toLowerCase(), offers=String(biz.lookingFor||"").toLowerCase();
+  if(want&&offers&&(want.includes(offers.slice(0,6))||offers.includes(want.slice(0,6)))){score+=25;why.push("Both looking for "+biz.lookingFor);}
+  if(biz.bring&&state.profile.lookingFor){score+=15;why.push("Brings: "+biz.bring.split(",")[0]);}
+  if((biz.vibe||[]).some(v=>(state.profile.vibe||[]).includes(v))){score+=10;why.push("Similar vibe");}
+  if(!why.length) why.push("Different niche — often where partnerships work best");
+  return {score,why};
+}
+function renderMatches(){
+  const wrap=$("#matchList"); if(!wrap) return; wrap.replaceChildren();
+  if(state.hideTest){wrap.append(el("div","empty","Test profiles hidden — un-hide them to see suggested matches."));return;}
+  const ranked=[...TEST_BUSINESSES].map(biz=>({biz,...matchScore(biz)})).sort((a,b)=>b.score-a.score).slice(0,3);
+  ranked.forEach(({biz,why})=>{
+    const card=businessCard(biz,true);
+    const box=el("div","match-why"); box.append(el("b",null,"Why this match")); why.forEach(w=>box.append(el("p","hint","• "+w)));
+    card.append(box); wrap.append(card);
+  });
+}
 /* ---------- Init ---------- */
 function renderAll(){
   $("#hideTest").checked = !!state.hideTest;
   renderThanks();
   renderTags();
-  renderFeed(); renderReels(); renderDiscover(); renderPitches(); renderProfile(); renderMessages();
+  renderOnboarding(); renderMatches(); renderFeed(); renderReels(); renderDiscover(); renderPitches(); renderProfile(); renderMessages();
 }
 fillFilters(); applyTheme(); renderAll();

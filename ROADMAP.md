@@ -179,3 +179,8 @@ privacy stay free forever).
 - Instagram collab posts & broadcast channels: https://blog.hootsuite.com/instagram-features/
 
 *This roadmap is a plan, not a promise. Tester feedback reorders it.*
+
+## Research update — 2027-01-01 (autonomous improvements)
+Implemented in tester demo: 4-step onboarding checklist with progress, profile-strength meter, suggested matches with "why this match", pitch templates (partnership/sponsorship/collab/intro), accessibility polish (44px targets, tab roles, focus scroll-padding).
+Research basis: Alignable referrals/recommendations + explained fit (support.alignable.com glossary), LinkedIn profile strength + explained suggestions, BNI structured asks/one-to-ones, Nextdoor trust via recommendations, onboarding research favouring 3-5 step checklists with progress over long tours, WCAG 2.2 target-size/focus guidance.
+Next: recommendations/refer/introduce actions, message starters + follow-up nudges, Core 5 referral partners, weekly ask/offer prompt, hashtag follow pages. Thank you, testers 💛

@@ -38,13 +38,13 @@
       <button id="thanksDismiss" class="btn btn-small" type="button" aria-label="Dismiss thank-you message">Got it, thanks</button>
     </div>
 
-    <nav class="tabs" aria-label="Main">
-      <button type="button" class="tab is-active" data-view="feed">Feed</button>
-      <button type="button" class="tab" data-view="reels">Reels</button>
-      <button type="button" class="tab" data-view="discover">Discover</button>
-      <button type="button" class="tab" data-view="pitches">Pitches <span id="pitchCount" class="badge" aria-label="pending pitches"></span></button>
-      <button type="button" class="tab" data-view="messages">Messages <span id="dmCount" class="badge" aria-label="unread messages"></span></button>
-      <button type="button" class="tab" data-view="profile">Profile</button>
+    <nav class="tabs" aria-label="Main" role="tablist">
+      <button type="button" class="tab is-active" data-view="feed" role="tab" aria-selected="true" aria-controls="view-feed">Feed</button>
+      <button type="button" class="tab" data-view="reels" role="tab" aria-selected="false" aria-controls="view-reels">Reels</button>
+      <button type="button" class="tab" data-view="discover" role="tab" aria-selected="false" aria-controls="view-discover">Discover</button>
+      <button type="button" class="tab" data-view="pitches" role="tab" aria-selected="false" aria-controls="view-pitches">Pitches <span id="pitchCount" class="badge" aria-label="pending pitches"></span></button>
+      <button type="button" class="tab" data-view="messages" role="tab" aria-selected="false" aria-controls="view-messages">Messages <span id="dmCount" class="badge" aria-label="unread messages"></span></button>
+      <button type="button" class="tab" data-view="profile" role="tab" aria-selected="false" aria-controls="view-profile">Profile</button>
     </nav>
 
     <main id="main" tabindex="-1">
@@ -54,6 +54,7 @@
           <h1 id="feedHeading">Feed</h1>
           <p>Showcases, partnership asks, sponsorship asks, milestones, and behind-the-scenes from owners.</p>
         </div>
+        <div id="onboarding" class="card onboarding" aria-labelledby="onboardingHeading"></div>
         <form id="composer" class="card composer">
           <label for="postType">New post</label>
           <div class="row">
@@ -100,6 +101,10 @@
           <label>Looking for <select id="lookingFilter"><option value="">Anything</option></select></label>
           <label class="check"><input id="hideTest" type="checkbox"> Hide test profiles</label>
         </div>
+        <h2 class="subhead">Suggested matches</h2>
+        <p class="hint">Why these? Shared #tags, complementary looking-for / brings-to-the-table, and personality fit. Test profiles only in this demo.</p>
+        <div id="matchList" class="grid" aria-live="polite"></div>
+        <h2 class="subhead">All businesses</h2>
         <div id="discoverList" class="grid" aria-live="polite"></div>
       </section>
 
@@ -166,6 +171,7 @@
     <section class="card changelog" aria-labelledby="changelogHeading">
       <h2 id="changelogHeading">What's new</h2>
       <ul>
+        <li><strong>2027-01-01 — Smarter start:</strong> 4-step onboarding checklist, profile-strength meter, suggested matches with “why”, pitch templates, and accessibility polish (bigger tap targets, clearer focus). Thank you for testing 💛</li>
         <li><strong>2027-01-01 — Hashtags, not categories:</strong> posts, reels, and profiles now carry #tags you choose — tap any tag (or search trending tags in Discover) to filter feed, reels, and Discover to exactly what you need. Add tags when you post or edit your profile; the # is added for you. Thank you for testing 💛</li>
         <li><strong>2027-01-01 — Reels:</strong> new Reels tab — smooth vertical showcases for all 8 test businesses, like/comment/pitch from each reel. Thank you for testing 💛</li>
         <li><strong>2027-01-01 — Direct messages:</strong> new Messages tab — chat with accepted pitch connections and test profiles, unread badge, block/report. Thank you for testing it 💛</li>
@@ -188,6 +194,9 @@
       <p id="pitchTo" class="hint"></p>
       <label>Type
         <select id="pitchType"><option>Partnership</option><option>Sponsorship</option><option>Collab</option><option>Supplier</option><option>Customers</option></select>
+      </label>
+      <label>Start from a template
+        <select id="pitchTemplate"><option value="">Write my own</option><option value="partner">Partnership idea</option><option value="sponsor">Sponsorship ask</option><option value="collab">Collab / content swap</option><option value="intro">Warm introduction</option></select>
       </label>
       <label>Message <textarea id="pitchMessage" rows="4" maxlength="500" required placeholder="What are you proposing, and what do you bring?"></textarea></label>
       <div class="row row-end">

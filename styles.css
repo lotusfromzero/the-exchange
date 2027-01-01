@@ -161,3 +161,24 @@ footer{color:var(--muted);font-size:13px;text-align:center;margin-top:36px}
 .reel-overlay .hashtag.is-active{background:#fff;color:#171512}
 @media (prefers-reduced-motion:reduce){.tag-chip,.hashtag{transition:none}}
 .reel-empty{margin:18px;background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.3)}
+
+/* ---------- Onboarding / matches / a11y polish ---------- */
+html{scroll-padding-top:92px}
+.tab,.btn,.tag-chip,.hashtag{min-height:44px}
+.hashtag{display:inline-flex;align-items:center}
+.onboarding{overflow:hidden}
+.onboard-head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.onboard-head h2{margin:0;font-size:20px;letter-spacing:-.02em}
+.progress{height:10px;background:var(--surface-2);border:1px solid var(--border);border-radius:999px;overflow:hidden;margin:12px 0}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,#e86a92,#fb8500);border-radius:999px;transition:width .7s cubic-bezier(.22,1,.36,1)}
+.onboard-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.onboard-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border:1px solid var(--border);border-radius:14px;background:var(--surface-2)}
+.onboard-item .btn{margin-left:auto}
+.onboard-item.is-done{opacity:.72}
+.onboard-check{width:26px;height:26px;flex:0 0 auto;display:grid;place-items:center;border-radius:999px;background:var(--surface);border:1px solid var(--border);font-weight:900}
+.is-done .onboard-check{background:#137547;color:#fff;border-color:#137547}
+.match-why{margin-top:12px;padding:12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--border)}
+.match-why p{margin:4px 0 0}
+.skeleton{border-radius:var(--radius);border:1px solid var(--border);background:linear-gradient(100deg,var(--surface-2) 40%,var(--surface) 50%,var(--surface-2) 60%);background-size:200% 100%;animation:shimmer 1.4s infinite;min-height:120px}
+@keyframes shimmer{to{background-position:-200% 0}}
+@media (prefers-reduced-motion:reduce){.progress span{transition:none}.skeleton{animation:none}}
