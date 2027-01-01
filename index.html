@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="the exchange — a tester build of a social network for business owners to showcase, network, and find partnerships and sponsorships.">
+  <!-- Security: this tester build loads nothing external, connects nowhere, and tracks nobody. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>the exchange — tester build</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%23111'/%3E%3Ctext x='50' y='66' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif'%3Ee%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="mark" aria-hidden="true">e</span>
+        <div>
+          <p class="wordmark">the exchange</p>
+          <p class="tagline">Business owners, networking in public</p>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="pill pill-test">Tester build</span>
+        <button id="themeToggle" class="icon-btn" type="button" aria-label="Toggle dark mode">◐</button>
+      </div>
+    </header>
+
+    <div class="notice" role="note">
+      <strong>Safe to test:</strong> everything stays in this browser (localStorage). No account, no server, no tracking, no real data collected. The 8 businesses below are fictional and badged “Test profile”.
+    </div>
+
+    <nav class="tabs" aria-label="Main">
+      <button type="button" class="tab is-active" data-view="feed">Feed</button>
+      <button type="button" class="tab" data-view="discover">Discover</button>
+      <button type="button" class="tab" data-view="pitches">Pitches <span id="pitchCount" class="badge" aria-label="pending pitches"></span></button>
+      <button type="button" class="tab" data-view="profile">Profile</button>
+    </nav>
+
+    <main id="main" tabindex="-1">
+      <!-- FEED -->
+      <section id="view-feed" class="view is-active" aria-labelledby="feedHeading">
+        <div class="view-head">
+          <h1 id="feedHeading">Feed</h1>
+          <p>Showcases, partnership asks, sponsorship asks, milestones, and behind-the-scenes from owners.</p>
+        </div>
+        <form id="composer" class="card composer">
+          <label for="postType">New post</label>
+          <div class="row">
+            <select id="postType" aria-label="Post type">
+              <option>Showcase</option><option>Partnership ask</option><option>Sponsorship ask</option>
+              <option>Milestone</option><option>Behind the scenes</option>
+            </select>
+          </div>
+          <textarea id="postText" rows="3" maxlength="500" placeholder="Show off your business, or ask for a partner… (create a profile first, in Profile)"></textarea>
+          <div class="row row-end">
+            <span id="postHint" class="hint"></span>
+            <button class="btn btn-primary" type="submit">Post locally</button>
+          </div>
+        </form>
+        <div id="feedList" class="stack" aria-live="polite"></div>
+      </section>
+
+      <!-- DISCOVER -->
+      <section id="view-discover" class="view" aria-labelledby="discoverHeading">
+        <div class="view-head">
+          <h1 id="discoverHeading">Discover</h1>
+          <p>Find owners by industry and by what they are looking for.</p>
+        </div>
+        <div class="card filters">
+          <label>Search <input id="searchInput" type="search" placeholder="Bakery, gym, sponsorship…" autocomplete="off"></label>
+          <label>Industry <select id="industryFilter"><option value="">All industries</option></select></label>
+          <label>Looking for <select id="lookingFilter"><option value="">Anything</option></select></label>
+          <label class="check"><input id="hideTest" type="checkbox"> Hide test profiles</label>
+        </div>
+        <div id="discoverList" class="grid" aria-live="polite"></div>
+      </section>
+
+      <!-- PITCHES -->
+      <section id="view-pitches" class="view" aria-labelledby="pitchesHeading">
+        <div class="view-head">
+          <h1 id="pitchesHeading">Pitches</h1>
+          <p>Partnership, sponsorship, collab, supplier, and customer pitches. Accept or pass — locally, for testing.</p>
+        </div>
+        <h2 class="subhead">Inbox</h2>
+        <div id="pitchList" class="stack" aria-live="polite"></div>
+        <h2 class="subhead">Sent by you</h2>
+        <div id="sentList" class="stack" aria-live="polite"></div>
+      </section>
+
+      <!-- PROFILE -->
+      <section id="view-profile" class="view" aria-labelledby="profileHeading">
+        <div class="view-head">
+          <h1 id="profileHeading">Your business profile</h1>
+          <p>Personality first: theme color, vibe, founder note, what you are looking for, and what you bring to the table.</p>
+        </div>
+        <div id="profileCard"></div>
+        <form id="profileForm" class="card form">
+          <label>Business name * <input id="pName" required maxlength="60" placeholder="e.g. Sunny Side Bakery"></label>
+          <label>Handle <input id="pHandle" maxlength="30" placeholder="sunnysidebakery" autocomplete="off"></label>
+          <label>Industry
+            <select id="pIndustry">
+              <option>Bakery / café</option><option>Fitness</option><option>Coffee</option><option>Retail</option>
+              <option>Beauty</option><option>Events</option><option>Home services</option><option>Creative studio</option>
+              <option>Restaurant</option><option>Other</option>
+            </select>
+          </label>
+          <label>Location (optional, keep it general) <input id="pLocation" maxlength="40" placeholder="Online / your city"></label>
+          <label>Theme color <input id="pColor" type="color" value="#e86a92"></label>
+          <label>Vibe tags (comma separated) <input id="pVibe" maxlength="80" placeholder="warm, scrappy, community-first"></label>
+          <label>Founder note <textarea id="pFounder" rows="2" maxlength="240" placeholder="The person behind the business, in one or two lines."></textarea></label>
+          <label>Looking for
+            <select id="pLooking">
+              <option>Partnerships</option><option>Sponsorships</option><option>Collabs</option>
+              <option>Suppliers</option><option>Customers</option><option>Mentorship</option>
+            </select>
+          </label>
+          <label>Bring to the table <textarea id="pBring" rows="2" maxlength="240" placeholder="Audience, space, skills, product, budget…"></textarea></label>
+          <p class="hint">Do not enter passwords, payment details, home addresses, or private contact info. This tester build stores only in your browser — see PRIVACY.md.</p>
+          <div class="row">
+            <button class="btn btn-primary" type="submit">Save profile locally</button>
+            <button class="btn" type="button" id="clearData">Erase my local data</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <footer>
+      <p>the exchange · tester build · Fictional test profiles · No tracking · Data stays in your browser</p>
+      <p>Feedback: open a GitHub issue using the Tester feedback template. Never post private information in an issue.</p>
+    </footer>
+  </div>
+
+  <!-- Pitch dialog -->
+  <dialog id="pitchDialog" aria-labelledby="pitchDialogTitle">
+    <form method="dialog" id="pitchForm" class="form">
+      <h2 id="pitchDialogTitle">Send a pitch</h2>
+      <p id="pitchTo" class="hint"></p>
+      <label>Type
+        <select id="pitchType"><option>Partnership</option><option>Sponsorship</option><option>Collab</option><option>Supplier</option><option>Customers</option></select>
+      </label>
+      <label>Message <textarea id="pitchMessage" rows="4" maxlength="500" required placeholder="What are you proposing, and what do you bring?"></textarea></label>
+      <div class="row row-end">
+        <button class="btn" value="cancel" formnovalidate>Cancel</button>
+        <button class="btn btn-primary" id="pitchSend" value="send">Save pitch locally</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js" defer></script>
+</body>
+</html>
