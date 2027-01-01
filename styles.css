@@ -28,6 +28,15 @@ body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);lin
 .icon-btn{width:40px;height:40px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);cursor:pointer;font-size:18px}
 .notice{background:var(--surface-2);border:1px solid var(--border);border-radius:var(--radius-s);padding:12px 14px;font-size:14px;color:var(--muted)}
 .notice strong{color:var(--text)}
+.thanks{margin-top:12px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-s);padding:14px;box-shadow:var(--shadow)}
+.thanks p{margin:0 0 8px;color:var(--muted);font-size:14px}
+.thanks p:first-child{color:var(--text);font-size:16px}
+.thanks[hidden]{display:none}
+.changelog{margin-top:28px}
+.changelog h2{margin:0 0 10px;font-size:20px;letter-spacing:-.02em}
+.changelog ul{margin:0 0 10px;padding-left:20px;color:var(--muted);font-size:14px}
+.changelog li{margin-bottom:8px}
+.changelog strong{color:var(--text)}
 .tabs{position:sticky;top:10px;z-index:5;display:flex;gap:6px;margin:16px 0;padding:6px;border:1px solid var(--border);border-radius:999px;background:color-mix(in srgb,var(--surface) 86%,transparent);backdrop-filter:blur(14px);box-shadow:var(--shadow)}
 .tab{flex:1;border:0;background:transparent;color:var(--muted);padding:10px 6px;border-radius:999px;font:inherit;font-weight:700;cursor:pointer}
 .tab.is-active{background:var(--accent);color:var(--on-accent)}

@@ -51,14 +51,25 @@ or by opening `index.html` in a browser.
 
 ## Roadmap (beyond this tester build)
 
-Real accounts with server-side authorization, private contact controls, report/block
-with moderation, image uploads with safe handling, rate limiting, and eventually
-native iOS/Android apps. This static build exists to test the concept and gather
-feedback first — safely, with zero real data at risk.
+See **[ROADMAP.md](ROADMAP.md)** — competitor research (Alignable, LinkedIn,
+Instagram/Threads, Nextdoor, BNI-style referral tools) and a prioritized,
+$0-budget plan: tester demo → real MVP (accounts, structured asks/offers,
+pitch loop, recommendations, referrals/introductions, trust & safety) →
+habit features (1-to-1s, standing asks, closed-loop tracking, groups,
+collab posts) → trust-friendly monetization. This static build exists to
+test the concept and gather feedback first — safely, with zero real data
+at risk.
+
+## Changelog
+
+- **2027-01-01** — Thank-you message for testers (dismissible banner + in-app
+  "What's new" section) and public [ROADMAP.md](ROADMAP.md) added.
+- **2027-01-01** — Tester demo live on GitHub Pages: feed, Discover, pitches,
+  personality profiles, 8 fictional test businesses, feedback via Issues.
+
+Thank you to everyone who tested, pitched, and sent feedback — you are
+shaping what gets built next. 💛
 
 ## License
 
 Not yet licensed for reuse. All rights reserved while the concept is in testing.
-
-Copyright (c) 2027 Lotus From Zero. All rights reserved. See [LICENSE](LICENSE). Viewing/testing via GitHub Pages only; no permission to copy, modify, distribute, or use commercially without written permission.
-

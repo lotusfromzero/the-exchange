@@ -32,6 +32,12 @@
       <strong>Safe to test:</strong> everything stays in this browser (localStorage). No account, no server, no tracking, no real data collected. The 8 businesses below are fictional and badged “Test profile”.
     </div>
 
+    <div id="thanksBanner" class="thanks" role="note" hidden>
+      <p><strong>Thank you for testing the exchange 💛</strong></p>
+      <p>You are helping shape a friendlier way for business owners to find partnerships and sponsorships. Try creating a profile, sending a pitch, and telling us what felt confusing or missing — every tester note genuinely changes what gets built next.</p>
+      <button id="thanksDismiss" class="btn btn-small" type="button" aria-label="Dismiss thank-you message">Got it, thanks</button>
+    </div>
+
     <nav class="tabs" aria-label="Main">
       <button type="button" class="tab is-active" data-view="feed">Feed</button>
       <button type="button" class="tab" data-view="discover">Discover</button>
@@ -127,9 +133,18 @@
       </section>
     </main>
 
+    <section class="card changelog" aria-labelledby="changelogHeading">
+      <h2 id="changelogHeading">What's new</h2>
+      <ul>
+        <li><strong>2027-01-01 — Thank you, testers:</strong> added this thank-you message and changelog, plus a public roadmap (ROADMAP.md) researched from Alignable, LinkedIn, Instagram/Threads, Nextdoor, and BNI-style referral tools.</li>
+        <li><strong>2027-01-01 — Tester demo live:</strong> feed, Discover, pitches, and personality profiles with 8 fictional test businesses. No account, no tracking, data stays in your browser.</li>
+      </ul>
+      <p class="hint">Progress updates for testers are posted in the repository and linked from our social accounts. Feedback: open a GitHub issue using the Tester feedback template. Never post private information in an issue.</p>
+    </section>
+
     <footer>
       <p>the exchange · tester build · Fictional test profiles · No tracking · Data stays in your browser</p>
-      <p>Feedback: open a GitHub issue using the Tester feedback template. Never post private information in an issue.</p>
+      <p>Thank you to everyone who tested, pitched, and sent feedback.</p>
     </footer>
   </div>
 

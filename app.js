@@ -61,7 +61,7 @@ const TEST_PITCHES = [
 /* ---------- State (localStorage only) ---------- */
 const defaultState = () => ({
   profile:null, userPosts:[], liked:{}, comments:{}, pitchStatus:{}, sentPitches:[],
-  theme:null, hideTest:false,
+  theme:null, hideTest:false, thanksDismissed:false,
 });
 function loadState(){
   try{
@@ -313,8 +313,8 @@ $("#composer").addEventListener("submit", (e)=>{
 });
 $("#clearData").addEventListener("click", ()=>{
   if(!confirm("Erase your profile, posts, pitches and likes from this browser?")) return;
-  const theme = state.theme;
-  state = defaultState(); state.theme = theme;
+  const theme = state.theme, thanksDismissed = state.thanksDismissed;
+  state = defaultState(); state.theme = theme; state.thanksDismissed = thanksDismissed;
   try{ localStorage.removeItem(STORE_KEY); }catch{}
   save(); renderAll(); toast("Local data erased");
 });
@@ -329,9 +329,23 @@ $("#themeToggle").addEventListener("click", ()=>{
   save(); applyTheme();
 });
 
+/* ---------- Tester thank-you banner ----------
+   Static text in index.html (no user input is ever inserted here),
+   shown until dismissed; dismissal persists in localStorage only. */
+function renderThanks(){
+  const banner = $("#thanksBanner");
+  if(banner) banner.hidden = !!state.thanksDismissed;
+}
+const thanksDismiss = $("#thanksDismiss");
+if(thanksDismiss) thanksDismiss.addEventListener("click", ()=>{
+  state.thanksDismissed = true; save(); renderThanks();
+  toast("Thank you for testing 💛");
+});
+
 /* ---------- Init ---------- */
 function renderAll(){
   $("#hideTest").checked = !!state.hideTest;
+  renderThanks();
   renderFeed(); renderDiscover(); renderPitches(); renderProfile();
 }
 fillFilters(); applyTheme(); renderAll();
